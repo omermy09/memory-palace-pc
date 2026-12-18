@@ -16,7 +16,7 @@ Godot 4.x ile harici model, PBR doku, portre/tuğra görseli veya ses dosyası g
 - `scripts/autoload/`: Oyun yönetimi, 109 Loci kaydı, prosedürel ses ve dört zaman önayarı.
 - `scripts/player/`, `scripts/interactables/`, `scripts/ui/`: Birinci şahıs denetimi, etkileşimler ve Türkçe arayüz.
 
-Koridor: 5 m orta yürüme alanı, 4 m giriş holü, her Z adımında sol ve sağda birer oda olmak üzere 18 adımda toplam 36 oda; 4.4 × 4.2 × 4.4 m oda içi, 0.8 m ortak bölme ve 5.2 m Z adımı. Toplam 108 Sultan Loci + 1 çalışma odası Loci = 109 nokta.
+Koridor: 6.4 m orta yürüme alanı, 5.6 m koridor yüksekliği ve 5 m güney holü; her Z adımında sol ve sağda birer oda olmak üzere 18 adımda toplam 36 oda. Oda içi 6 × 5 × 6 m (X/Y/Z), ortak bölme 0.8 m, Z adımı 6.8 m ve toplam uzunluk yaklaşık 130.4 m. Giriş kemeri 3.4 × 3.8 m, oda dış/karşı duvarları |X| = 9.2 m. Toplam 108 Sultan Loci + 1 çalışma odası Loci = 109 nokta.
 
 ## Kontroller
 
@@ -49,7 +49,7 @@ Müzik autoload `AudioManager` üzerinde çalıştığı için çalışma odası
 - Pause panelinden ayarlar ve Loci kayıtları `user://` içine dışa aktarılabilir; kayıtlar sıfırlanabilir.
 - Loci notları, anahtar kelimeler, Boş/Atandı/Öğrenildi durumları ve 1/3/7/14/30 günlük Leitner aralıkları desteklenir.
 
-Yalnızca `assets/portraits/<id>.png` varsa portre olarak yüklenir; yoksa kodla üretilen portre ve tuğra tuvali kullanılır.
+`assets/portraits/` içindeki `<kod>.jpg`, `<kod>.png`, `<id>.jpg` veya `<id>.png` dosyaları portre olarak yüklenir; bulunamazsa kodla üretilen portre ve tuğra tuvali kullanılır.
 
 ## Doğrulama ve proje durumu
 

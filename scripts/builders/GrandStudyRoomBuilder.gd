@@ -720,7 +720,7 @@ func _build_fire(root: Node3D, spec: Dictionary, opening: Vector2) -> void:
     particles.position = Vector3(0, 0.28, 0.02)
     var particle_kind := str(spec.get("particles", "fire_and_embers"))
     particles.amount = 48 if particle_kind == "fire_and_embers" else 32
-    particles.set_meta("parçacık_türü", particle_kind)
+    particles.set_meta("parcacik_turu", particle_kind)
     particles.lifetime = 1.35
     particles.emitting = true
     particles.direction = Vector3(0, 1, 0)
@@ -867,7 +867,7 @@ func _build_lunette(spec: Dictionary, wall: String) -> void:
             false
         )
         bar.rotation.z = angle - PI * 0.5
-    root.set_meta("lünet_tipi", str(spec.get("type", "")))
+    root.set_meta("lunet_tipi", str(spec.get("type", "")))
 
 
 func _semicircle_mesh(radius: float, mat: Material) -> ArrayMesh:
@@ -903,7 +903,7 @@ func _build_furniture() -> void:
     var zone_names := ["zone_study_left", "zone_fireplace_lounge", "zone_right_conversation"]
     for zone_name in zone_names:
         var items: Array = furniture.get(zone_name, [])
-        set_meta("mobilya_bölgesi_%s" % str(zone_name), items.size())
+        set_meta("mobilya_bolgesi_%s" % str(zone_name), items.size())
     furniture_builder.build(self, furniture)
 
 
@@ -945,10 +945,10 @@ func _build_environment() -> void:
     sun.light_color = factory.kelvin_color(float(exterior.get("kelvin", 6000)))
     sun.light_energy = float(exterior.get("energy", 1.15))
     sun.rotation_degrees = Vector3(-58.0, 180.0, 0.0)
-    sun.set_meta("odaya_yansıma", str(exterior.get("dir_bounce_into_room", "+Z")))
+    sun.set_meta("odaya_yansima", str(exterior.get("dir_bounce_into_room", "+Z")))
     add_child(sun)
     var practical := str(spec.get("interior_practical_kelvin", ""))
-    set_meta("iç_ışık_kelvin", practical)
+    set_meta("ic_isik_kelvin", practical)
 
 
 func _apply_player_spawn() -> void:

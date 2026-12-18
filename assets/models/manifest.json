@@ -1,0 +1,464 @@
+[
+  {
+    "key": "brass_table_lamp",
+    "source": "scripts/builders (yerel çok parçalı prosedürel geometri)",
+    "url": "",
+    "license": "CC0-1.0",
+    "mode": "detailed_procedural",
+    "target_size": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "front_yaw_deg": 0,
+    "note": "CC0 GLB indirilemedi; harici GLB eklendiğinde ModelLoader ile yüklenebilir."
+  },
+  {
+    "key": "tall_brass_urn_lamp",
+    "source": "scripts/builders (yerel çok parçalı prosedürel geometri)",
+    "url": "",
+    "license": "CC0-1.0",
+    "mode": "detailed_procedural",
+    "target_size": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "front_yaw_deg": 0,
+    "note": "CC0 GLB indirilemedi; harici GLB eklendiğinde ModelLoader ile yüklenebilir."
+  },
+  {
+    "key": "wall_sconce",
+    "source": "scripts/builders (yerel çok parçalı prosedürel geometri)",
+    "url": "",
+    "license": "CC0-1.0",
+    "mode": "detailed_procedural",
+    "target_size": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "front_yaw_deg": 0,
+    "note": "CC0 GLB indirilemedi; harici GLB eklendiğinde ModelLoader ile yüklenebilir."
+  },
+  {
+    "key": "hex_lantern_chandelier",
+    "source": "scripts/builders (yerel çok parçalı prosedürel geometri)",
+    "url": "",
+    "license": "CC0-1.0",
+    "mode": "detailed_procedural",
+    "target_size": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "front_yaw_deg": 0,
+    "note": "CC0 GLB indirilemedi; harici GLB eklendiğinde ModelLoader ile yüklenebilir."
+  },
+  {
+    "key": "books_and_stacks",
+    "source": "scripts/builders (yerel çok parçalı prosedürel geometri)",
+    "url": "",
+    "license": "CC0-1.0",
+    "mode": "detailed_procedural",
+    "target_size": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "front_yaw_deg": 0,
+    "note": "CC0 GLB indirilemedi; harici GLB eklendiğinde ModelLoader ile yüklenebilir."
+  },
+  {
+    "key": "executive_desk",
+    "source": "scripts/builders (yerel çok parçalı prosedürel geometri)",
+    "url": "",
+    "license": "CC0-1.0",
+    "mode": "detailed_procedural",
+    "target_size": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "front_yaw_deg": 0,
+    "note": "CC0 GLB indirilemedi; harici GLB eklendiğinde ModelLoader ile yüklenebilir."
+  },
+  {
+    "key": "leather_armchair",
+    "source": "scripts/builders (yerel çok parçalı prosedürel geometri)",
+    "url": "",
+    "license": "CC0-1.0",
+    "mode": "detailed_procedural",
+    "target_size": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "front_yaw_deg": 0,
+    "note": "CC0 GLB indirilemedi; harici GLB eklendiğinde ModelLoader ile yüklenebilir."
+  },
+  {
+    "key": "chesterfield_sofa",
+    "source": "scripts/builders (yerel çok parçalı prosedürel geometri)",
+    "url": "",
+    "license": "CC0-1.0",
+    "mode": "detailed_procedural",
+    "target_size": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "front_yaw_deg": 0,
+    "note": "CC0 GLB indirilemedi; harici GLB eklendiğinde ModelLoader ile yüklenebilir."
+  },
+  {
+    "key": "desk_chair",
+    "source": "scripts/builders (yerel çok parçalı prosedürel geometri)",
+    "url": "",
+    "license": "CC0-1.0",
+    "mode": "detailed_procedural",
+    "target_size": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "front_yaw_deg": 0,
+    "note": "CC0 GLB indirilemedi; harici GLB eklendiğinde ModelLoader ile yüklenebilir."
+  },
+  {
+    "key": "round_coffee_table",
+    "source": "scripts/builders (yerel çok parçalı prosedürel geometri)",
+    "url": "",
+    "license": "CC0-1.0",
+    "mode": "detailed_procedural",
+    "target_size": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "front_yaw_deg": 0,
+    "note": "CC0 GLB indirilemedi; harici GLB eklendiğinde ModelLoader ile yüklenebilir."
+  },
+  {
+    "key": "hearth_coffee_table",
+    "source": "scripts/builders (yerel çok parçalı prosedürel geometri)",
+    "url": "",
+    "license": "CC0-1.0",
+    "mode": "detailed_procedural",
+    "target_size": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "front_yaw_deg": 0,
+    "note": "CC0 GLB indirilemedi; harici GLB eklendiğinde ModelLoader ile yüklenebilir."
+  },
+  {
+    "key": "end_table",
+    "source": "scripts/builders (yerel çok parçalı prosedürel geometri)",
+    "url": "",
+    "license": "CC0-1.0",
+    "mode": "detailed_procedural",
+    "target_size": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "front_yaw_deg": 0,
+    "note": "CC0 GLB indirilemedi; harici GLB eklendiğinde ModelLoader ile yüklenebilir."
+  },
+  {
+    "key": "credenza",
+    "source": "scripts/builders (yerel çok parçalı prosedürel geometri)",
+    "url": "",
+    "license": "CC0-1.0",
+    "mode": "detailed_procedural",
+    "target_size": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "front_yaw_deg": 0,
+    "note": "CC0 GLB indirilemedi; harici GLB eklendiğinde ModelLoader ile yüklenebilir."
+  },
+  {
+    "key": "vintage_globe",
+    "source": "scripts/builders (yerel çok parçalı prosedürel geometri)",
+    "url": "",
+    "license": "CC0-1.0",
+    "mode": "detailed_procedural",
+    "target_size": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "front_yaw_deg": 0,
+    "note": "CC0 GLB indirilemedi; harici GLB eklendiğinde ModelLoader ile yüklenebilir."
+  },
+  {
+    "key": "ceramic_bowl",
+    "source": "scripts/builders (yerel çok parçalı prosedürel geometri)",
+    "url": "",
+    "license": "CC0-1.0",
+    "mode": "detailed_procedural",
+    "target_size": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "front_yaw_deg": 0,
+    "note": "CC0 GLB indirilemedi; harici GLB eklendiğinde ModelLoader ile yüklenebilir."
+  },
+  {
+    "key": "brass_tray",
+    "source": "scripts/builders (yerel çok parçalı prosedürel geometri)",
+    "url": "",
+    "license": "CC0-1.0",
+    "mode": "detailed_procedural",
+    "target_size": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "front_yaw_deg": 0,
+    "note": "CC0 GLB indirilemedi; harici GLB eklendiğinde ModelLoader ile yüklenebilir."
+  },
+  {
+    "key": "inkwell_set",
+    "source": "scripts/builders (yerel çok parçalı prosedürel geometri)",
+    "url": "",
+    "license": "CC0-1.0",
+    "mode": "detailed_procedural",
+    "target_size": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "front_yaw_deg": 0,
+    "note": "CC0 GLB indirilemedi; harici GLB eklendiğinde ModelLoader ile yüklenebilir."
+  },
+  {
+    "key": "bust_or_statuette",
+    "source": "scripts/builders (yerel çok parçalı prosedürel geometri)",
+    "url": "",
+    "license": "CC0-1.0",
+    "mode": "detailed_procedural",
+    "target_size": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "front_yaw_deg": 0,
+    "note": "CC0 GLB indirilemedi; harici GLB eklendiğinde ModelLoader ile yüklenebilir."
+  },
+  {
+    "key": "ornate_frame",
+    "source": "scripts/builders (yerel çok parçalı prosedürel geometri)",
+    "url": "",
+    "license": "CC0-1.0",
+    "mode": "detailed_procedural",
+    "target_size": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "front_yaw_deg": 0,
+    "note": "CC0 GLB indirilemedi; harici GLB eklendiğinde ModelLoader ile yüklenebilir."
+  },
+  {
+    "key": "kilic_kalkan_migfer",
+    "source": "scripts/builders (yerel çok parçalı prosedürel geometri)",
+    "url": "",
+    "license": "CC0-1.0",
+    "mode": "detailed_procedural",
+    "target_size": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "front_yaw_deg": 0,
+    "note": "CC0 GLB indirilemedi; harici GLB eklendiğinde ModelLoader ile yüklenebilir."
+  },
+  {
+    "key": "sahi_topu",
+    "source": "scripts/builders (yerel çok parçalı prosedürel geometri)",
+    "url": "",
+    "license": "CC0-1.0",
+    "mode": "detailed_procedural",
+    "target_size": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "front_yaw_deg": 0,
+    "note": "CC0 GLB indirilemedi; harici GLB eklendiğinde ModelLoader ile yüklenebilir."
+  },
+  {
+    "key": "fetih_haritasi",
+    "source": "scripts/builders (yerel çok parçalı prosedürel geometri)",
+    "url": "",
+    "license": "CC0-1.0",
+    "mode": "detailed_procedural",
+    "target_size": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "front_yaw_deg": 0,
+    "note": "CC0 GLB indirilemedi; harici GLB eklendiğinde ModelLoader ile yüklenebilir."
+  },
+  {
+    "key": "kadirga_maketi",
+    "source": "scripts/builders (yerel çok parçalı prosedürel geometri)",
+    "url": "",
+    "license": "CC0-1.0",
+    "mode": "detailed_procedural",
+    "target_size": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "front_yaw_deg": 0,
+    "note": "CC0 GLB indirilemedi; harici GLB eklendiğinde ModelLoader ile yüklenebilir."
+  },
+  {
+    "key": "usturlap",
+    "source": "scripts/builders (yerel çok parçalı prosedürel geometri)",
+    "url": "",
+    "license": "CC0-1.0",
+    "mode": "detailed_procedural",
+    "target_size": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "front_yaw_deg": 0,
+    "note": "CC0 GLB indirilemedi; harici GLB eklendiğinde ModelLoader ile yüklenebilir."
+  },
+  {
+    "key": "iznik_cini_panosu",
+    "source": "scripts/builders (yerel çok parçalı prosedürel geometri)",
+    "url": "",
+    "license": "CC0-1.0",
+    "mode": "detailed_procedural",
+    "target_size": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "front_yaw_deg": 0,
+    "note": "CC0 GLB indirilemedi; harici GLB eklendiğinde ModelLoader ile yüklenebilir."
+  },
+  {
+    "key": "kulliye_kubbe_maketi",
+    "source": "scripts/builders (yerel çok parçalı prosedürel geometri)",
+    "url": "",
+    "license": "CC0-1.0",
+    "mode": "detailed_procedural",
+    "target_size": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "front_yaw_deg": 0,
+    "note": "CC0 GLB indirilemedi; harici GLB eklendiğinde ModelLoader ile yüklenebilir."
+  },
+  {
+    "key": "ferman_rahlesi",
+    "source": "scripts/builders (yerel çok parçalı prosedürel geometri)",
+    "url": "",
+    "license": "CC0-1.0",
+    "mode": "detailed_procedural",
+    "target_size": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "front_yaw_deg": 0,
+    "note": "CC0 GLB indirilemedi; harici GLB eklendiğinde ModelLoader ile yüklenebilir."
+  },
+  {
+    "key": "dunya_kuresi",
+    "source": "scripts/builders (yerel çok parçalı prosedürel geometri)",
+    "url": "",
+    "license": "CC0-1.0",
+    "mode": "detailed_procedural",
+    "target_size": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "front_yaw_deg": 0,
+    "note": "CC0 GLB indirilemedi; harici GLB eklendiğinde ModelLoader ile yüklenebilir."
+  },
+  {
+    "key": "nisan_kutusu",
+    "source": "scripts/builders (yerel çok parçalı prosedürel geometri)",
+    "url": "",
+    "license": "CC0-1.0",
+    "mode": "detailed_procedural",
+    "target_size": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "front_yaw_deg": 0,
+    "note": "CC0 GLB indirilemedi; harici GLB eklendiğinde ModelLoader ile yüklenebilir."
+  },
+  {
+    "key": "divit_takimi",
+    "source": "scripts/builders (yerel çok parçalı prosedürel geometri)",
+    "url": "",
+    "license": "CC0-1.0",
+    "mode": "detailed_procedural",
+    "target_size": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "front_yaw_deg": 0,
+    "note": "CC0 GLB indirilemedi; harici GLB eklendiğinde ModelLoader ile yüklenebilir."
+  },
+  {
+    "key": "matbaa_baski",
+    "source": "scripts/builders (yerel çok parçalı prosedürel geometri)",
+    "url": "",
+    "license": "CC0-1.0",
+    "mode": "detailed_procedural",
+    "target_size": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "front_yaw_deg": 0,
+    "note": "CC0 GLB indirilemedi; harici GLB eklendiğinde ModelLoader ile yüklenebilir."
+  },
+  {
+    "key": "hilafet_sancagi",
+    "source": "scripts/builders (yerel çok parçalı prosedürel geometri)",
+    "url": "",
+    "license": "CC0-1.0",
+    "mode": "detailed_procedural",
+    "target_size": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "front_yaw_deg": 0,
+    "note": "CC0 GLB indirilemedi; harici GLB eklendiğinde ModelLoader ile yüklenebilir."
+  },
+  {
+    "key": "hat_levhasi",
+    "source": "scripts/builders (yerel çok parçalı prosedürel geometri)",
+    "url": "",
+    "license": "CC0-1.0",
+    "mode": "detailed_procedural",
+    "target_size": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "front_yaw_deg": 0,
+    "note": "CC0 GLB indirilemedi; harici GLB eklendiğinde ModelLoader ile yüklenebilir."
+  }
+]

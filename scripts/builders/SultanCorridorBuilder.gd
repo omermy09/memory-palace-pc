@@ -4,17 +4,26 @@ extends Node3D
 ## 36 padişah odacığı ve 109 Loci noktasını veri dosyasından üretir.
 
 const DATA_PATH := "res://data/sultans.json"
-const CORRIDOR_WIDTH := 5.0
-const ENTRY_LENGTH := 4.0
-const ROOM_WIDTH := 4.4
-const ROOM_HEIGHT := 4.2
-const ROOM_DEPTH := 4.4
+const CORRIDOR_WIDTH := 6.4
+const CORRIDOR_HEIGHT := 5.6
+const ENTRY_LENGTH := 5.0
+const END_VESTIBULE_LENGTH := 3.0
+const ROOM_WIDTH := 6.0
+const ROOM_HEIGHT := 5.0
+const ROOM_DEPTH := 6.0
 const PARTITION := 0.8
-const Z_STEP := 5.2
-const FIRST_ROOM_Z := 7.0
+const Z_STEP := ROOM_DEPTH + PARTITION
+const FIRST_ROOM_Z := ENTRY_LENGTH + ROOM_DEPTH * 0.5
 const ROOM_COUNT := 18
 const TOTAL_ROOMS := ROOM_COUNT * 2
-const CORRIDOR_END_Z := 98.4
+const CORRIDOR_END_Z := ENTRY_LENGTH + ROOM_COUNT * Z_STEP + END_VESTIBULE_LENGTH
+const OPPOSITE_WALL_X := CORRIDOR_WIDTH * 0.5 + ROOM_WIDTH
+const ENTRY_ARCH_WIDTH := 3.4
+const ENTRY_ARCH_HEIGHT := 3.8
+const DOOR_HALF_WIDTH := 0.70
+const DOOR_HEIGHT := 2.60
+const WALL_THICKNESS := 0.20
+const SPAWN_Z := ENTRY_LENGTH * 0.5
 const STUDY_SCENE := "res://scenes/GrandStudyRoom.tscn"
 
 const PERIOD_LABELS := {
@@ -183,24 +192,36 @@ func _build_corridor_shell() -> void:
         self,
         "OrtaKoridorTavanı",
         Vector3(CORRIDOR_WIDTH, 0.15, CORRIDOR_END_Z),
-        Vector3(0, ROOM_HEIGHT, CORRIDOR_END_Z * 0.5),
+        Vector3(0, CORRIDOR_HEIGHT, CORRIDOR_END_Z * 0.5),
         neutral_wall,
         true
     )
     for side in [-1.0, 1.0]:
         factory.box(
             self,
-            "GirişHolüYanDuvarı",
-            Vector3(0.20, ROOM_HEIGHT, ENTRY_LENGTH),
-            Vector3(side * CORRIDOR_WIDTH * 0.5, ROOM_HEIGHT * 0.5, ENTRY_LENGTH * 0.5),
+            "GüneyHolüYanDuvarı",
+            Vector3(WALL_THICKNESS, CORRIDOR_HEIGHT, ENTRY_LENGTH),
+            Vector3(side * CORRIDOR_WIDTH * 0.5, CORRIDOR_HEIGHT * 0.5, ENTRY_LENGTH * 0.5),
+            neutral_wall,
+            true
+        )
+        factory.box(
+            self,
+            "KuzeyHolüYanDuvarı",
+            Vector3(WALL_THICKNESS, CORRIDOR_HEIGHT, END_VESTIBULE_LENGTH),
+            Vector3(
+                side * CORRIDOR_WIDTH * 0.5,
+                CORRIDOR_HEIGHT * 0.5,
+                CORRIDOR_END_Z - END_VESTIBULE_LENGTH * 0.5
+            ),
             neutral_wall,
             true
         )
     factory.box(
         self,
         "KoridorSonuDuvarı",
-        Vector3(CORRIDOR_WIDTH + 0.4, ROOM_HEIGHT, 0.20),
-        Vector3(0, ROOM_HEIGHT * 0.5, CORRIDOR_END_Z),
+        Vector3(CORRIDOR_WIDTH + WALL_THICKNESS * 2.0, CORRIDOR_HEIGHT, WALL_THICKNESS),
+        Vector3(0, CORRIDOR_HEIGHT * 0.5, CORRIDOR_END_Z),
         neutral_wall,
         true
     )
@@ -210,6 +231,11 @@ func _build_corridor_shell() -> void:
             var sultan_index: int = int(bay_index) * 2 + (0 if float(side) < 0.0 else 1)
             _build_corridor_wall_side(side, z, sultan_index)
     _build_corridor_partitions(neutral_wall)
+    set_meta("orta_yurume_genisligi_m", CORRIDOR_WIDTH)
+    set_meta("koridor_yuksekligi_m", CORRIDOR_HEIGHT)
+    set_meta("guney_holu_uzunlugu_m", ENTRY_LENGTH)
+    set_meta("toplam_uzunluk_m", CORRIDOR_END_Z)
+    set_meta("karsu_duvar_x_m", OPPOSITE_WALL_X)
 
 
 func room_z(index: int) -> float:
@@ -220,39 +246,31 @@ func _build_corridor_wall_side(side: float, z: float, index: int) -> void:
     var x := side * CORRIDOR_WIDTH * 0.5
     var z_min := z - ROOM_DEPTH * 0.5
     var z_max := z + ROOM_DEPTH * 0.5
-    var door_half := 0.70
-    var left_length := (z - door_half) - z_min
-    var right_length := z_max - (z + door_half)
+    var wall_material := _period_material(str(sultans[index].get("period", "kurulus")), "wall")
+    var left_length := (z - DOOR_HALF_WIDTH) - z_min
+    var right_length := z_max - (z + DOOR_HALF_WIDTH)
     factory.box(
         self,
         "KoridorDuvarı_%02d" % index,
-        Vector3(0.20, ROOM_HEIGHT, left_length),
-        Vector3(x, ROOM_HEIGHT * 0.5, z_min + left_length * 0.5),
-        _period_material(str(sultans[index].get("period", "kurulus")), "wall"),
+        Vector3(WALL_THICKNESS, CORRIDOR_HEIGHT, left_length),
+        Vector3(x, CORRIDOR_HEIGHT * 0.5, z_min + left_length * 0.5),
+        wall_material,
         true
     )
     factory.box(
         self,
         "KoridorDuvarı_%02d" % index,
-        Vector3(0.20, ROOM_HEIGHT, right_length),
-        Vector3(x, ROOM_HEIGHT * 0.5, z_max - right_length * 0.5),
-        _period_material(str(sultans[index].get("period", "kurulus")), "wall"),
+        Vector3(WALL_THICKNESS, CORRIDOR_HEIGHT, right_length),
+        Vector3(x, CORRIDOR_HEIGHT * 0.5, z_max - right_length * 0.5),
+        wall_material,
         true
     )
     factory.box(
         self,
         "KapıÜstüDuvarı_%02d" % index,
-        Vector3(0.20, ROOM_HEIGHT - 2.60, door_half * 2.0),
-        Vector3(x, 2.60 + (ROOM_HEIGHT - 2.60) * 0.5, z),
-        _period_material(str(sultans[index].get("period", "kurulus")), "wall"),
-        true
-    )
-    factory.box(
-        self,
-        "BölmeKoridorDuvarı_%02d" % index,
-        Vector3(0.20, ROOM_HEIGHT, PARTITION),
-        Vector3(x, ROOM_HEIGHT * 0.5, z - ROOM_DEPTH * 0.5 - PARTITION * 0.5),
-        _period_material(str(sultans[index].get("period", "kurulus")), "wall"),
+        Vector3(WALL_THICKNESS, CORRIDOR_HEIGHT - DOOR_HEIGHT, DOOR_HALF_WIDTH * 2.0),
+        Vector3(x, DOOR_HEIGHT + (CORRIDOR_HEIGHT - DOOR_HEIGHT) * 0.5, z),
+        wall_material,
         true
     )
     _build_door_frame(x, z, side, index)
@@ -260,17 +278,23 @@ func _build_corridor_wall_side(side: float, z: float, index: int) -> void:
 
 func _build_door_frame(x: float, z: float, side: float, index: int) -> void:
     var accent := _period_material(str(sultans[index].get("period", "kurulus")), "accent")
+    var frame_height := DOOR_HEIGHT + 0.12
     for z_side in [-1.0, 1.0]:
         factory.box(
             self,
             "OdaKapısıDikmesi",
-            Vector3(0.28, 2.72, 0.12),
-            Vector3(x, 1.36, z + z_side * 0.70),
+            Vector3(0.28, frame_height, 0.12),
+            Vector3(x, frame_height * 0.5, z + z_side * DOOR_HALF_WIDTH),
             accent,
             true
         )
     factory.box(
-        self, "OdaKapısıLentosu", Vector3(0.28, 0.14, 1.52), Vector3(x, 2.67, z), accent, true
+        self,
+        "OdaKapısıLentosu",
+        Vector3(0.28, 0.14, DOOR_HALF_WIDTH * 2.0 + 0.12),
+        Vector3(x, DOOR_HEIGHT + 0.07, z),
+        accent,
+        true
     )
     var sultan: Dictionary = sultans[index]
     var label := factory.label3d(
@@ -283,7 +307,7 @@ func _build_door_frame(x: float, z: float, side: float, index: int) -> void:
                 str(PERIOD_LABELS.get(str(sultan.get("period", "")), ""))
             ]
         ),
-        Vector3(x - side * 0.16, 3.18, z),
+        Vector3(x - side * 0.16, DOOR_HEIGHT + 0.58, z),
         30,
         Color(0.95, 0.82, 0.52)
     )
@@ -292,32 +316,32 @@ func _build_door_frame(x: float, z: float, side: float, index: int) -> void:
 
 
 func _build_corridor_partitions(neutral_wall: Material) -> void:
+    # Güney bölmesi ilk çift odayı kapatır; 5–11 m iç aralık korunur.
+    # Kalan bölmeler her odanın arkasındadır.
+    _build_partition(ENTRY_LENGTH - PARTITION * 0.5, "Giriş", neutral_wall)
     for index in range(ROOM_COUNT):
-        var z := room_z(index) - ROOM_DEPTH * 0.5 - PARTITION * 0.5
-        for side in [-1.0, 1.0]:
-            factory.box(
-                self,
-                "OrtakBölme_%02d" % index,
-                Vector3(ROOM_WIDTH, ROOM_HEIGHT, PARTITION),
-                Vector3(side * (CORRIDOR_WIDTH * 0.5 + ROOM_WIDTH * 0.5), ROOM_HEIGHT * 0.5, z),
-                neutral_wall,
-                true
-            )
-    var last_z := room_z(ROOM_COUNT - 1) + ROOM_DEPTH * 0.5 + PARTITION * 0.5
+        var z := room_z(index) + ROOM_DEPTH * 0.5 + PARTITION * 0.5
+        _build_partition(z, "%02d" % index, neutral_wall)
+    set_meta("bolme_kalinligi_m", PARTITION)
+    set_meta("z_adimi_m", Z_STEP)
+    set_meta("oda_ici_xyz_m", Vector3(ROOM_WIDTH, ROOM_HEIGHT, ROOM_DEPTH))
+
+
+func _build_partition(z: float, suffix: String, neutral_wall: Material) -> void:
     for side in [-1.0, 1.0]:
         factory.box(
             self,
-            "SonOrtakBölme",
+            "OrtakBölme_%s" % suffix,
             Vector3(ROOM_WIDTH, ROOM_HEIGHT, PARTITION),
-            Vector3(side * (CORRIDOR_WIDTH * 0.5 + ROOM_WIDTH * 0.5), ROOM_HEIGHT * 0.5, last_z),
+            Vector3(side * (CORRIDOR_WIDTH * 0.5 + ROOM_WIDTH * 0.5), ROOM_HEIGHT * 0.5, z),
             neutral_wall,
             true
         )
         factory.box(
             self,
-            "SonBölmeKoridorDuvarı",
-            Vector3(0.20, ROOM_HEIGHT, PARTITION),
-            Vector3(side * CORRIDOR_WIDTH * 0.5, ROOM_HEIGHT * 0.5, last_z),
+            "BölmeKoridorDuvarı_%s" % suffix,
+            Vector3(WALL_THICKNESS, CORRIDOR_HEIGHT, PARTITION),
+            Vector3(side * CORRIDOR_WIDTH * 0.5, CORRIDOR_HEIGHT * 0.5, z),
             neutral_wall,
             true
         )
@@ -330,20 +354,27 @@ func _build_sultan_room(sultan: Dictionary, index: int) -> void:
     var side := -1.0 if id % 2 == 1 else 1.0
     var bay_index := int((id - 1) / 2)
     var z := room_z(bay_index)
-    var room_center_x := side * (CORRIDOR_WIDTH * 0.5 + ROOM_WIDTH * 0.5)
+    var room_center_x := side * (OPPOSITE_WALL_X - ROOM_WIDTH * 0.5)
     var room := Node3D.new()
     room.name = "Sultan_%s" % code
     room.position = Vector3(room_center_x, 0, z)
     room.set_meta("sultan_id", id)
-    room.set_meta("dönem", period)
-    room.set_meta("koridor_tarafı", str(sultan.get("corridor_side", "")))
+    room.set_meta("donem", period)
+    room.set_meta("koridor_tarafi", str(sultan.get("corridor_side", "")))
     add_child(room)
     _build_room_shell(room, side, period, index)
     _build_room_portrait(room, sultan, side)
     _build_room_prop_group(room, sultan, side, true)
     _build_room_prop_group(room, sultan, side, false)
     factory.omni_light(
-        room, "OdaAydınlatması", Vector3(0, 3.45, 0), _period_light(period), 1.55, 6.5, 0.0, false
+        room,
+        "OdaAydınlatması",
+        Vector3(0, ROOM_HEIGHT - 1.0, 0),
+        _period_light(period),
+        1.55,
+        7.0,
+        0.0,
+        false
     )
 
 
@@ -411,22 +442,23 @@ func _build_room_shell(room: Node3D, side: float, period: String, index: int) ->
 func _build_room_portrait(room: Node3D, sultan: Dictionary, side: float) -> void:
     var code := str(sultan.get("code", "%02d" % int(sultan.get("id", 0))))
     var portrait := prop_library.build_portrait(
-        room, sultan, Vector3(side * (ROOM_WIDTH * 0.5 - 0.16), 1.75, 0), -side * PI * 0.5
+        room, sultan, Vector3(side * (ROOM_WIDTH * 0.5 - 0.16), 2.35, 0), -side * PI * 0.5
     )
     var interaction := factory.area(
         portrait,
-        "PortreLoci",
-        "%s Portresi" % str(sultan.get("name", "")),
+        "PortreVePlakaLoci",
+        "%s Portresi ve isim plakası" % str(sultan.get("name", "")),
         "loci",
         "%s_portrait" % code,
-        Vector3(0, 0, 0.48),
-        Vector3(1.50, 1.95, 0.48)
+        Vector3(0, -0.35, 0.35),
+        Vector3(1.95, 3.10, 0.65)
     )
     interaction.set_meta("sultan_id", int(sultan.get("id", 0)))
     var lamp := LociLamp.new()
     lamp.name = "PortreDurumLambası"
     lamp.anchor_id = "%s_portrait" % code
-    lamp.position = Vector3(0.48, 0.82, 0.18)
+    var frame_size: Vector2 = portrait.get_meta("frame_size", Vector2(1.65, 2.25))
+    lamp.position = Vector3(frame_size.x * 0.5 + 0.25, -frame_size.y * 0.5 + 0.20, 0.20)
     portrait.add_child(lamp)
 
 
@@ -473,32 +505,64 @@ func _build_room_prop_group(room: Node3D, sultan: Dictionary, side: float, is_le
 
 func _build_entrance() -> void:
     var wall := factory.textured_material("giriş_duvarı", {"hex": "#4B3B2E"}, "stone")
+    var wall_width := CORRIDOR_WIDTH + WALL_THICKNESS * 2.0
+    var pier_width := (wall_width - ENTRY_ARCH_WIDTH) * 0.5
+    for side in [-1.0, 1.0]:
+        factory.box(
+            self,
+            "GirişKemeriYanDuvarı",
+            Vector3(pier_width, CORRIDOR_HEIGHT, WALL_THICKNESS),
+            Vector3(side * (ENTRY_ARCH_WIDTH * 0.5 + pier_width * 0.5), CORRIDOR_HEIGHT * 0.5, 0),
+            wall,
+            true
+        )
+    var upper_height := CORRIDOR_HEIGHT - ENTRY_ARCH_HEIGHT
     factory.box(
         self,
-        "GirişDuvarı",
-        Vector3(CORRIDOR_WIDTH + 0.4, ROOM_HEIGHT, 0.20),
-        Vector3(0, ROOM_HEIGHT * 0.5, 0),
+        "GirişKemeriÜstDuvarı",
+        Vector3(ENTRY_ARCH_WIDTH, upper_height, WALL_THICKNESS),
+        Vector3(0, ENTRY_ARCH_HEIGHT + upper_height * 0.5, 0),
         wall,
         true
     )
+    var arch := factory.arch_frame(
+        self,
+        "EntryArch",
+        Vector3.ZERO,
+        ENTRY_ARCH_WIDTH,
+        ENTRY_ARCH_HEIGHT,
+        WALL_THICKNESS + 0.08,
+        wall,
+        "xy",
+        false
+    )
+    arch.set_meta("genislik_m", ENTRY_ARCH_WIDTH)
+    arch.set_meta("yukseklik_m", ENTRY_ARCH_HEIGHT)
     factory.box(
         self,
         "GirişHolüHalı",
-        Vector3(3.4, 0.018, 3.2),
-        Vector3(0, 0.012, 2.0),
+        Vector3(ENTRY_ARCH_WIDTH, 0.018, 3.20),
+        Vector3(0, 0.012, SPAWN_Z),
         _period_material("kurulus", "rug"),
         false
     )
     for side in [-1.0, 1.0]:
+        # Kanatlar kemer dikmesi boyunca açılır; 3.4 m geçit boş kalır.
         factory.box(
             self,
-            "GirişKapıKanadı",
-            Vector3(1.02, 3.0, 0.12),
-            Vector3(side * 0.53, 1.50, 0.15),
+            "AçıkGirişKapısı",
+            Vector3(0.12, 3.0, 1.02),
+            Vector3(side * (ENTRY_ARCH_WIDTH * 0.5 + 0.06), 1.50, 0.51),
             _mat_walnut(),
             true
         )
-        factory.sphere(self, "GirişKapıKolı", 0.045, Vector3(side * 0.10, 1.45, 0.25), _mat_gold())
+        factory.sphere(
+            self,
+            "GirişKapıKolı",
+            0.045,
+            Vector3(side * (ENTRY_ARCH_WIDTH * 0.5 + 0.13), 1.45, 0.98),
+            _mat_gold()
+        )
     var corridor_title := factory.label3d(
         self,
         "KoridorBaşlığı",
@@ -518,7 +582,9 @@ func _build_entrance() -> void:
         Vector3(2.20, 2.80, 0.50),
         STUDY_SCENE
     )
-    interaction.set_meta("giriş_holü_m", ENTRY_LENGTH)
+    interaction.set_meta("giris_holu_m", ENTRY_LENGTH)
+    interaction.set_meta("giris_kemeri_genisligi_m", ENTRY_ARCH_WIDTH)
+    interaction.set_meta("giris_kemeri_yuksekligi_m", ENTRY_ARCH_HEIGHT)
 
 
 func _mat_walnut() -> Material:
@@ -562,8 +628,15 @@ func _build_environment() -> void:
 
 
 func _build_navigation_and_spawn() -> void:
+    var walk_margin := 0.25
     factory.navigation_rect(
-        self, "OrtaKoridorYürümeAlanı", -2.25, 2.25, 0.20, CORRIDOR_END_Z - 0.20, 0.025
+        self,
+        "OrtaKoridorYürümeAlanı",
+        -CORRIDOR_WIDTH * 0.5 + walk_margin,
+        CORRIDOR_WIDTH * 0.5 - walk_margin,
+        0.20,
+        CORRIDOR_END_Z - 0.20,
+        0.025
     )
     for index in range(sultans.size()):
         var sultan: Dictionary = sultans[index]
@@ -571,16 +644,16 @@ func _build_navigation_and_spawn() -> void:
         var side := -1.0 if id % 2 == 1 else 1.0
         var bay_index := int((id - 1) / 2)
         var z := room_z(bay_index)
-        var center_x := side * (CORRIDOR_WIDTH * 0.5 + ROOM_WIDTH * 0.5)
-        var min_x := minf(center_x - ROOM_WIDTH * 0.5, center_x + ROOM_WIDTH * 0.5) + 0.25
-        var max_x := maxf(center_x - ROOM_WIDTH * 0.5, center_x + ROOM_WIDTH * 0.5) - 0.25
+        var center_x := side * (OPPOSITE_WALL_X - ROOM_WIDTH * 0.5)
+        var min_x := minf(center_x - ROOM_WIDTH * 0.5, center_x + ROOM_WIDTH * 0.5) + walk_margin
+        var max_x := maxf(center_x - ROOM_WIDTH * 0.5, center_x + ROOM_WIDTH * 0.5) - walk_margin
         factory.navigation_rect(
             self,
             "OdaYürümeAlanı_%02d" % index,
             min_x,
             max_x,
-            z - ROOM_DEPTH * 0.5 + 0.25,
-            z + ROOM_DEPTH * 0.5 - 0.25,
+            z - ROOM_DEPTH * 0.5 + walk_margin,
+            z + ROOM_DEPTH * 0.5 - walk_margin,
             0.025
         )
         var link := NavigationLink3D.new()
@@ -589,19 +662,21 @@ func _build_navigation_and_spawn() -> void:
         link.start_transform = Transform3D(Basis(), Vector3(-side * 0.50, 0, 0))
         link.end_transform = Transform3D(Basis(), Vector3(side * 0.50, 0, 0))
         link.bidirectional = true
+        link.set_meta("sultan_id", id)
         add_child(link)
     var spawn := Node3D.new()
     spawn.name = "KoridorOyuncuBaşlangıcı"
-    spawn.position = Vector3(0, 0.08, 2.0)
+    spawn.position = Vector3(0, 0.08, SPAWN_Z)
     spawn.rotation.y = PI
     add_child(spawn)
     var camera := Camera3D.new()
     camera.name = "KoridorReferansKamerası"
-    camera.position = Vector3(0, 1.62, 2.0)
+    camera.position = Vector3(0, 1.62, SPAWN_Z)
     camera.rotation.y = PI
     camera.current = false
     add_child(camera)
     _apply_player_spawn(spawn)
+    set_meta("oyuncu_baslangici_z_m", SPAWN_Z)
 
 
 func _apply_player_spawn(spawn: Node3D) -> void:

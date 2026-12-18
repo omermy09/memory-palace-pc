@@ -53,19 +53,20 @@ Kontroller: WASD/oklar, Shift, fare, E, Tab, Q, T, M ve Esc.
 **Durum:** 36 girilebilir odacık, beş dönem teması ve bütün eser anahtarları tamamlandı.
 
 - `scripts/builders/PropLibrary.gd`: JSON’daki 14 eser anahtarının tamamı için prosedürel modeller: kılıç/kalkan/migfer, sancak, harita, ferman/rahle, top, külliye, divit, hat, çini, kadırga, nişân, küre, usturlap ve matbaa.
-- `scripts/builders/ProceduralArt.gd`: Kodla üretilen desenler, portreler ve tuğralar; opsiyonel `assets/portraits/<id>.png`, yoksa `SubViewport` yakalamasıyla `ImageTexture`.
+- `scripts/builders/ProceduralArt.gd`: Kodla üretilen desenler, portreler ve tuğralar; opsiyonel `assets/portraits/<kod>.jpg/.png` veya `<id>.jpg/.png`, yoksa `SubViewport` yakalamasıyla `ImageTexture`.
 - `scripts/builders/SultanCorridorBuilder.gd`: 36 oda ve 109 Loci etkileşim noktasını veri dosyasından üretir.
 - `scripts/interactables/LociLamp.gd`: Boş/Atandı/Öğrenildi durumlarını gri/amber/zümrüt olarak canlı günceller.
 - `scenes/SultanCorridor.tscn`: Koridor, Player ve UI bağlantıları.
 
 Koridor ölçüleri:
 
-- Orta yürüme alanı: 5 m.
-- Giriş holü: 4 m.
+- Orta yürüme alanı: 6.4 m; koridor yüksekliği: 5.6 m.
+- Güney holü: 5 m; kuzey holü: 3 m.
 - Her yanda: 18 odacık; 18 Z adımında sol ve sağda çift odacık, toplam 36 oda.
-- Oda içi: 4.4 × 4.2 × 4.4 m.
-- Ortak bölme: 0.8 m; Z adımı: 5.2 m.
-- Toplam koridor uzunluğu: 98.4 m.
+- Oda içi: 6 × 5 × 6 m (X/Y/Z).
+- Ortak bölme: 0.8 m; Z adımı: 6.8 m.
+- Toplam koridor uzunluğu: yaklaşık 130.4 m; oda dış/karşı duvarları |X| = 9.2 m.
+- Giriş kemeri: 3.4 × 3.8 m.
 - Her odada portre + sol eser grubu + sağ eser grubu; JSON’daki dört eser modelinin tamamı gösterilir.
 - Beş dönem için ayrı duvar, zemin, halı, aksen ve ışık paleti.
 - Oda kapılarındaki boşluklar yürüyüşe açıktır; navmesh bölgeleri ve NavigationLink3D bağlantıları eklenmiştir.
@@ -88,10 +89,11 @@ Koridor ölçüleri:
 
 Yapılan kontroller:
 
-- 15 GDScript dosyası `gdtoolkit 4.8.0` `gdparse` ve `gdlint` kontrollerinden geçti; `gdformat --check` temiz.
+- 18 GDScript dosyası `gdtoolkit 4.8.0` `gdparse`, `gdlint` ve 4 boşluklu `gdformat --check` kontrollerinden geçti.
 - `data/sultans.json`: 36 kayıt, sıralı ID/kod, geçerli dönemler ve 18/18 taraf dağılımı doğrulandı.
 - 109 benzersiz Loci anahtarı doğrulandı.
 - 14 eser anahtarının tamamının `PropLibrary.gd` içinde karşılığı var.
+- Koridor sabitleri ve Z aralıkları statik olarak kontrol edildi: ilk oda 5–11 m, son oda 120.6–126.6 m, toplam uzunluk yaklaşık 130.4 m.
 - `data/grand_study_room.json` yaprak alanlarının builder tarafından okunduğunu kontrol eden statik tarama temiz.
 - Sahne dosyalarındaki `res://` referansları mevcut dosyalara işaret ediyor.
 - `git diff --check` temiz.

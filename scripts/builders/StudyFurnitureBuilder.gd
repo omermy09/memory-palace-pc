@@ -93,7 +93,7 @@ func _build_desk(parent: Node3D, spec: Dictionary) -> void:
         root, "MasaUstü", Vector3(size.x, 0.12, size.z), Vector3(0, size.y - 0.06, 0), mat, true
     )
     for side in [-1.0, 1.0]:
-        var x := side * (size.x * 0.5 - 0.27)
+        var x: float = float(side) * (size.x * 0.5 - 0.27)
         factory.box(
             root,
             "MasaAyakKabini",

@@ -1,0 +1,13 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/builders/GrandStudyRoomBuilder.gd" id="1_room"]
+[ext_resource type="PackedScene" path="res://scenes/Player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://scenes/UI.tscn" id="3_ui"]
+
+[node name="GrandStudyRoom" type="Node3D"]
+script = ExtResource("1_room")
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.35, 0.08, 4.45)
+
+[node name="UI" parent="." instance=ExtResource("3_ui")]

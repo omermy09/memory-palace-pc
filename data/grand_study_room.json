@@ -1,0 +1,207 @@
+{
+  "meta": {
+    "engine": "Godot 4.x",
+    "unit": "meters",
+    "origin": "floor_center [0,0,0]",
+    "axes": "+X_right_east, +Y_up, +Z_south_camera, -Z_north_fireplace",
+    "room_inner": { "w_x": 10.0, "l_z": 13.0, "wall_h": 3.4, "vault_peak_y": 5.8, "wall_thick": 0.25 },
+    "style": "Klasik koyu ceviz ahşap kütüphane ve çalışma odası",
+    "ref_camera": { "pos": [0.35, 1.52, 4.45], "look_at": [-0.05, 1.65, -6.5], "fov": 60 }
+  },
+  "materials_pbr": {
+    "walnut_dark": { "hex": "#2B1910", "rough": 0.42, "metal": 0.0, "clearcoat": 0.15 },
+    "walnut_tabletop": { "hex": "#341E12", "rough": 0.30, "metal": 0.0, "clearcoat": 0.35 },
+    "leather_cognac": { "hex": "#5C3118", "rough": 0.46, "metal": 0.0, "spec": 0.5 },
+    "leather_espresso": { "hex": "#1F140E", "rough": 0.44, "metal": 0.0, "spec": 0.5 },
+    "brass_antique": { "hex": "#B58D43", "rough": 0.30, "metal": 0.92 },
+    "iron_blackened": { "hex": "#1E1C1A", "rough": 0.55, "metal": 0.85 },
+    "slate_stone": { "hex": "#4A4641", "rough": 0.86, "metal": 0.0 },
+    "rug_persian": { "hex": "#8B755E", "secondary": "#463529", "rough": 0.94, "metal": 0.0 },
+    "curtain_taupe": { "hex": "#7D6F5B", "rough": 0.92, "metal": 0.0 },
+    "shade_cream": { "hex": "#FFF0CE", "rough": 0.88, "emission_hex": "#FFC97A", "emission_e": 1.6 },
+    "pillow_damask": { "hex": "#9E917D", "rough": 0.93, "metal": 0.0 },
+    "gilt_frame": { "hex": "#9B7A3B", "rough": 0.34, "metal": 0.80 },
+    "book_palette": ["#5E1F1C", "#243546", "#2E3E29", "#7B5B38", "#3B281E", "#9C8462", "#1A1A1D"]
+  },
+  "shell": {
+    "floor": { "pos": [0, -0.05, 0], "size": [10.5, 0.1, 13.5], "mat": "walnut_dark", "collision": true },
+    "rug": { "pos": [0, 0.006, 0], "size": [8.6, 0.012, 11.8], "mat": "rug_persian", "pattern": "floral_medallion_wide_border" },
+    "ceiling_vault": {
+      "type": "barrel_arch_coffered",
+      "mat": "walnut_dark",
+      "spring_y": 3.4,
+      "peak_y": 5.8,
+      "transverse_ribs_z": [-5.75, -3.15, -0.55, 2.05, 4.65],
+      "rib_size": [0.42, 0.32],
+      "longitudinal_beams_x": [-3.1, -1.55, 0.0, 1.55, 3.1]
+    },
+    "chandeliers": [
+      { "id": "chand_front", "pos": [0.0, 3.85, -0.55], "mat": "iron_blackened", "shape": "hex_lantern_cage", "radius": 0.38, "h": 0.72, "chain_to_y": 5.8, "bulbs": 6, "kelvin": 2400, "energy": 3.2, "range": 10.0 },
+      { "id": "chand_back", "pos": [0.0, 3.85, -4.30], "mat": "iron_blackened", "shape": "hex_lantern_cage", "radius": 0.36, "h": 0.68, "chain_to_y": 5.8, "bulbs": 6, "kelvin": 2400, "energy": 2.8, "range": 9.0 }
+    ]
+  },
+  "walls": {
+    "north_back_z_neg65": {
+      "plane_z": -6.5,
+      "mat": "walnut_dark",
+      "fireplace": {
+        "pos": [0.0, 0.0, -6.12],
+        "mantel_w": 2.6,
+        "mantel_h": 1.65,
+        "overmantel_top_y": 3.65,
+        "hearth_slab": { "pos": [0.0, 0.04, -5.82], "size": [2.75, 0.08, 0.90], "mat": "slate_stone" },
+        "firebox_surround": { "size": [2.05, 1.38, 0.45], "opening": [1.42, 1.05], "mat": "slate_stone" },
+        "fire_fx": { "logs": 4, "grate_mat": "iron_blackened", "particles": "fire_and_embers", "light_hex": "#FF7A18", "energy": 3.8, "range": 7.5, "flicker": true },
+        "mantel_props": [
+          { "item": "small_dark_frame", "pos": [-0.95, 1.65, -6.02] },
+          { "item": "classical_statuette", "pos": [0.88, 1.65, -6.02], "mat": "brass_antique" }
+        ],
+        "overmantel_painting": { "pos": [0.0, 2.48, -6.03], "size": [1.18, 0.94], "frame": "gilt_frame", "art": "pastoral_landscape" },
+        "flanking_sconces": [
+          { "pos": [-0.88, 2.62, -6.02], "mat": "brass_antique", "shade": "shade_cream", "energy": 1.2, "range": 4.2 },
+          { "pos": [0.88, 2.62, -6.02], "mat": "brass_antique", "shade": "shade_cream", "energy": 1.2, "range": 4.2 }
+        ],
+        "lunette_window": { "pos": [0.0, 4.10, -6.48], "radius": 0.56, "type": "radial_half_round_transom" }
+      },
+      "windows": [
+        { "id": "win_left", "pos": [-2.85, 0.70, -6.48], "w": 1.30, "h": 3.00, "arch_top": true, "grid": "4x6_dark_mullion", "exterior": "sunlit_green_trees", "curtain_x": -3.72, "curtain_w": 0.65, "curtain_h": 3.95, "mat": "curtain_taupe" },
+        { "id": "win_right", "pos": [2.85, 0.70, -6.48], "w": 1.30, "h": 3.00, "arch_top": true, "grid": "4x6_dark_mullion", "exterior": "sunlit_green_trees", "curtain_x": 3.72, "curtain_w": 0.65, "curtain_h": 3.95, "mat": "curtain_taupe" }
+      ],
+      "corner_console_right": {
+        "pos": [3.95, 0.0, -5.85],
+        "size": [0.88, 0.84, 0.44],
+        "mat": "walnut_dark",
+        "top_props": [{ "item": "brass_table_lamp", "pos": [3.92, 0.84, -5.84], "h": 0.66, "energy": 1.8, "range": 5.0 }]
+      }
+    },
+    "west_left_x_neg50": {
+      "plane_x": -5.0,
+      "protrusion_to_x": -4.55,
+      "lower_cabinets_h": 0.75,
+      "pilasters_z": [-5.75, -3.15, -0.55, 2.05, 4.65],
+      "pilaster_w": 0.50,
+      "sconces": [
+        { "pos": [-4.45, 1.95, -3.15], "energy": 1.1, "range": 4.2 },
+        { "pos": [-4.45, 1.95, -0.55], "energy": 1.1, "range": 4.2 },
+        { "pos": [-4.45, 1.95, 2.05], "energy": 1.1, "range": 4.2 }
+      ],
+      "bays": [
+        { "id": "L4", "z": -4.45, "w": 2.1, "arch_top": true, "type": "bookshelf", "rows": 6, "fill": 0.92, "frieze_art": [0.72, 0.48] },
+        { "id": "L3", "z": -1.85, "w": 2.1, "arch_top": true, "type": "bookshelf", "rows": 6, "fill": 0.90, "frieze_art": [0.88, 0.56] },
+        { "id": "L2", "z": 0.75, "w": 2.1, "arch_top": true, "type": "display_niche", "items": ["large_gilt_framed_relief_y090", "standing_bronze_statue_right", "upper_carved_sculpture_y225"], "frieze_art": [0.88, 0.56] },
+        { "id": "L1", "z": 3.35, "w": 2.1, "arch_top": true, "type": "bookshelf", "rows": 6, "fill": 0.94, "frieze_art": [1.10, 0.68] }
+      ]
+    },
+    "east_right_x_pos50": {
+      "plane_x": 5.0,
+      "protrusion_to_x": 4.55,
+      "lower_cabinets_h": 0.75,
+      "pilasters_z": [-5.75, -3.15, -0.55, 2.05, 4.65],
+      "pilaster_w": 0.50,
+      "sconces": [
+        { "pos": [4.45, 1.95, -3.15], "energy": 1.1, "range": 4.2 },
+        { "pos": [4.45, 1.95, -0.55], "energy": 1.1, "range": 4.2 },
+        { "pos": [4.45, 1.95, 2.05], "energy": 1.1, "range": 4.2 }
+      ],
+      "bays": [
+        { "id": "R4", "z": -4.45, "w": 2.1, "arch_top": true, "type": "bookshelf", "rows": 6, "fill": 0.92, "frieze_art": [0.72, 0.48] },
+        { "id": "R3", "z": -1.85, "w": 2.1, "arch_top": true, "type": "bookshelf", "rows": 6, "fill": 0.90, "frieze_art": [0.88, 0.56] },
+        { "id": "R2", "z": 0.75, "w": 2.1, "arch_top": true, "type": "bookshelf", "rows": 6, "fill": 0.92, "frieze_art": [0.88, 0.56] },
+        { "id": "R1", "z": 3.35, "w": 2.1, "arch_top": true, "type": "bookshelf", "rows": 6, "fill": 0.94, "frieze_art": [1.10, 0.68] }
+      ]
+    },
+    "south_entry_z_pos65_gap_fill": {
+      "plane_z": 6.5,
+      "double_door": { "pos": [0.0, 0.0, 6.45], "w": 2.20, "h": 3.20, "arch_top": true, "mat": "walnut_dark", "handles": "brass_antique", "trigger": "Area3D + Interactable -> SultanCorridor.tscn" },
+      "lunette_transom": { "pos": [0.0, 3.85, 6.48], "radius": 0.56, "type": "radial_half_round_transom" },
+      "sconces": [
+        { "pos": [-1.45, 1.95, 6.40], "energy": 1.1, "range": 4.2 },
+        { "pos": [1.45, 1.95, 6.40], "energy": 1.1, "range": 4.2 }
+      ],
+      "flanking_bays": [
+        { "id": "S_left", "x": -3.05, "w": 2.1, "type": "bookshelf", "rows": 6, "fill": 0.88, "frieze_art": [0.88, 0.56] },
+        { "id": "S_right", "x": 3.05, "w": 2.1, "type": "bookshelf", "rows": 6, "fill": 0.88, "frieze_art": [0.88, 0.56] }
+      ]
+    }
+  },
+  "furniture": {
+    "zone_study_left": [
+      {
+        "id": "executive_desk",
+        "pos": [-2.05, 0.0, 0.45],
+        "size": [2.35, 0.78, 1.12],
+        "rot_y": 0,
+        "mat": "walnut_tabletop",
+        "style": "double_pedestal_carved_corbels",
+        "top_props": [
+          { "item": "leather_blotter_and_ledger", "offset": [-0.72, 0.78, -0.05] },
+          { "item": "inkwell_brass_set", "offset": [-0.45, 0.78, -0.25] },
+          { "item": "large_open_book", "offset": [0.10, 0.78, -0.02], "rot_y": -6 },
+          { "item": "two_open_folios", "offset": [0.70, 0.78, 0.05], "rot_y": 8 }
+        ]
+      },
+      { "id": "desk_chair", "pos": [-2.05, 0.0, -0.58], "size": [0.76, 1.16, 0.74], "rot_y": 162, "mat": "leather_espresso", "style": "tufted_chesterfield_swivel" },
+      {
+        "id": "left_back_credenza",
+        "pos": [-3.05, 0.0, -3.45],
+        "size": [1.65, 0.76, 0.65],
+        "rot_y": 0,
+        "mat": "walnut_dark",
+        "top_props": [
+          { "item": "brass_table_lamp", "offset": [-0.52, 0.76, -0.05], "h": 0.68, "energy": 1.9, "range": 5.2 },
+          { "item": "floral_ceramic_bowl", "offset": [0.46, 0.76, 0.05], "r": 0.22 },
+          { "item": "small_book_stack", "offset": [0.05, 0.76, 0.02] }
+        ]
+      }
+    ],
+    "zone_fireplace_lounge": [
+      {
+        "id": "hearth_coffee_table",
+        "pos": [0.0, 0.0, -4.35],
+        "size": [1.55, 0.45, 0.85],
+        "rot_y": 0,
+        "mat": "walnut_tabletop",
+        "lower_shelf_props": ["stacked_magazines_center"],
+        "top_props": ["small_book_stack_left", "brass_tray_right"]
+      },
+      { "id": "armchair_left", "pos": [-1.75, 0.0, -4.75], "size": [0.95, 0.88, 0.92], "rot_y": 38, "mat": "leather_cognac", "style": "tufted_club", "pillow": { "count": 1, "mat": "pillow_damask" } },
+      { "id": "armchair_right", "pos": [1.65, 0.0, -3.85], "size": [1.05, 0.88, 0.96], "rot_y": -125, "mat": "leather_cognac", "style": "tufted_club", "pillow": { "count": 1, "mat": "pillow_damask" } }
+    ],
+    "zone_right_conversation": [
+      { "id": "chesterfield_sofa", "pos": [3.45, 0.0, 1.20], "size": [2.40, 0.80, 0.98], "rot_y": -90, "mat": "leather_cognac", "style": "3_seat_tufted_rolled_arms", "pillow": { "count": 2, "mat": "pillow_damask", "ends": "north_and_south_corners" } },
+      { "id": "leather_ottoman", "pos": [2.45, 0.0, 3.05], "size": [0.95, 0.43, 0.95], "rot_y": 0, "mat": "leather_cognac" },
+      {
+        "id": "round_coffee_table",
+        "pos": [1.35, 0.0, 1.55],
+        "radius": 0.58,
+        "h": 0.46,
+        "mat": "walnut_tabletop",
+        "lower_shelf": true,
+        "top_props": [
+          { "item": "stack_2_books_and_brass_box", "offset": [-0.22, 0.46, 0.04] },
+          { "item": "stack_3_dark_books_and_dish", "offset": [0.22, 0.46, -0.02] }
+        ]
+      },
+      {
+        "id": "round_end_table",
+        "pos": [2.95, 0.0, -1.35],
+        "radius": 0.35,
+        "h": 0.64,
+        "mat": "walnut_dark",
+        "top_props": [
+          { "item": "tall_brass_urn_lamp", "offset": [0.0, 0.64, 0.0], "h": 0.78, "energy": 2.3, "range": 5.8 },
+          { "item": "small_leather_book", "offset": [-0.18, 0.64, 0.14] }
+        ]
+      },
+      { "id": "vintage_globe", "pos": [3.85, 0.0, -0.55], "stand_h": 0.86, "globe_r": 0.22, "mat_sphere": "#B6AC98", "mat_ring": "brass_antique" }
+    ]
+  },
+  "environment_lighting": {
+    "tonemap": "ACES",
+    "gi": "SDFGI_enabled_or_LightmapGI",
+    "ssao": true,
+    "glow_bloom": { "enabled": true, "intensity": 0.35, "bloom": 0.15 },
+    "exterior_windows_sky_default": { "kelvin": 6000, "energy": 1.15, "dir_bounce_into_room": "+Z" },
+    "interior_practical_kelvin": "2200K-2700K_warm_amber"
+  }
+}

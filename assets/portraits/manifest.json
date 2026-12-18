@@ -1,0 +1,326 @@
+[
+  {
+    "code": "01",
+    "status": "fallback_placard",
+    "source_url": "",
+    "width": 720,
+    "height": 960,
+    "sha256": "fc12554429e7c401bd040ae51fbc6e41fcbd6adefa38cb67483139f79bbf05d1",
+    "note": "Ağ kısıtı nedeniyle yerel parşömen tipografik levha; gerçek portre indirilemedi."
+  },
+  {
+    "code": "02",
+    "status": "fallback_placard",
+    "source_url": "",
+    "width": 720,
+    "height": 960,
+    "sha256": "d759b28049d1ff84aa23d06534271603f68f99c700f997889d3cb4c0ab076a70",
+    "note": "Ağ kısıtı nedeniyle yerel parşömen tipografik levha; gerçek portre indirilemedi."
+  },
+  {
+    "code": "03",
+    "status": "fallback_placard",
+    "source_url": "",
+    "width": 720,
+    "height": 960,
+    "sha256": "f8c0f434d8f2b3bcca079dcc3e5bc8835933226cf17a18babdb7c9d9f57eeb17",
+    "note": "Ağ kısıtı nedeniyle yerel parşömen tipografik levha; gerçek portre indirilemedi."
+  },
+  {
+    "code": "04",
+    "status": "fallback_placard",
+    "source_url": "",
+    "width": 720,
+    "height": 960,
+    "sha256": "f71f5436f6d5dc3ee8547a8edcc936ba742241ce718dfe85acb42e9c369a697f",
+    "note": "Ağ kısıtı nedeniyle yerel parşömen tipografik levha; gerçek portre indirilemedi."
+  },
+  {
+    "code": "05",
+    "status": "fallback_placard",
+    "source_url": "",
+    "width": 720,
+    "height": 960,
+    "sha256": "747d712f3489de83ff786da485f03ff020ed16997265c9c14f0b57e006b23456",
+    "note": "Ağ kısıtı nedeniyle yerel parşömen tipografik levha; gerçek portre indirilemedi."
+  },
+  {
+    "code": "06",
+    "status": "fallback_placard",
+    "source_url": "",
+    "width": 720,
+    "height": 960,
+    "sha256": "2eef077dc3a3c39c2f3e813e231334ee5e878930bc277e9aeff689bbf767ef0c",
+    "note": "Ağ kısıtı nedeniyle yerel parşömen tipografik levha; gerçek portre indirilemedi."
+  },
+  {
+    "code": "07",
+    "status": "fallback_placard",
+    "source_url": "",
+    "width": 720,
+    "height": 960,
+    "sha256": "de9c84fa8a3628606a34852c0a25b1f3d794ab00aa8f76c2ca202667a4a78e74",
+    "note": "Ağ kısıtı nedeniyle yerel parşömen tipografik levha; gerçek portre indirilemedi."
+  },
+  {
+    "code": "08",
+    "status": "fallback_placard",
+    "source_url": "",
+    "width": 720,
+    "height": 960,
+    "sha256": "6bf88f6f2016db632e81fa3c70af876cf9426df5d6ec26df0484b22d201122ba",
+    "note": "Ağ kısıtı nedeniyle yerel parşömen tipografik levha; gerçek portre indirilemedi."
+  },
+  {
+    "code": "09",
+    "status": "fallback_placard",
+    "source_url": "",
+    "width": 720,
+    "height": 960,
+    "sha256": "059dfbc89d782df9e20bc1af6f3c1826e982d6b5c365abd26d0916bed2fb814f",
+    "note": "Ağ kısıtı nedeniyle yerel parşömen tipografik levha; gerçek portre indirilemedi."
+  },
+  {
+    "code": "10",
+    "status": "fallback_placard",
+    "source_url": "",
+    "width": 720,
+    "height": 960,
+    "sha256": "1aa43c8128402e6a0c9f8e9d79d37f25dee02404a3c6a284b17e8ab46f3418cb",
+    "note": "Ağ kısıtı nedeniyle yerel parşömen tipografik levha; gerçek portre indirilemedi."
+  },
+  {
+    "code": "11",
+    "status": "fallback_placard",
+    "source_url": "",
+    "width": 720,
+    "height": 960,
+    "sha256": "c78838c73611ac7dd1211a0f93df531b1af2063639877a0c80b5b2c8f0c3654a",
+    "note": "Ağ kısıtı nedeniyle yerel parşömen tipografik levha; gerçek portre indirilemedi."
+  },
+  {
+    "code": "12",
+    "status": "fallback_placard",
+    "source_url": "",
+    "width": 720,
+    "height": 960,
+    "sha256": "3bf28fd07aeaa69a70d6a54430062b1b9190341ff592efabeaf3054f85fba205",
+    "note": "Ağ kısıtı nedeniyle yerel parşömen tipografik levha; gerçek portre indirilemedi."
+  },
+  {
+    "code": "13",
+    "status": "fallback_placard",
+    "source_url": "",
+    "width": 720,
+    "height": 960,
+    "sha256": "cc71f0b03b95b768caaf636ae9f6463e3a44943cd4418830a33200f8d5564791",
+    "note": "Ağ kısıtı nedeniyle yerel parşömen tipografik levha; gerçek portre indirilemedi."
+  },
+  {
+    "code": "14",
+    "status": "fallback_placard",
+    "source_url": "",
+    "width": 720,
+    "height": 960,
+    "sha256": "33e4e7e4900b6a9a584ced7b9be381c3b15edb4c2594f42039001c6b2026d749",
+    "note": "Ağ kısıtı nedeniyle yerel parşömen tipografik levha; gerçek portre indirilemedi."
+  },
+  {
+    "code": "15",
+    "status": "fallback_placard",
+    "source_url": "",
+    "width": 720,
+    "height": 960,
+    "sha256": "5b3f92cce257a58ca47f41d8564fb183567a8159a53f2113571768260ced2d60",
+    "note": "Ağ kısıtı nedeniyle yerel parşömen tipografik levha; gerçek portre indirilemedi."
+  },
+  {
+    "code": "16",
+    "status": "fallback_placard",
+    "source_url": "",
+    "width": 720,
+    "height": 960,
+    "sha256": "e8861debaeb3818bed80da0d87731170e21346eafc34c3a7a7546ccc26fae2fe",
+    "note": "Ağ kısıtı nedeniyle yerel parşömen tipografik levha; gerçek portre indirilemedi."
+  },
+  {
+    "code": "17",
+    "status": "fallback_placard",
+    "source_url": "",
+    "width": 720,
+    "height": 960,
+    "sha256": "33696c7bc3534d94496b1e0ff258e5f75549cb89bf0879c5ffeb9e4aa5c316e2",
+    "note": "Ağ kısıtı nedeniyle yerel parşömen tipografik levha; gerçek portre indirilemedi."
+  },
+  {
+    "code": "18",
+    "status": "fallback_placard",
+    "source_url": "",
+    "width": 720,
+    "height": 960,
+    "sha256": "5a368b083523c5b18a9c1c1e03eefd36844386c891253cd2aa781b624a99a746",
+    "note": "Ağ kısıtı nedeniyle yerel parşömen tipografik levha; gerçek portre indirilemedi."
+  },
+  {
+    "code": "19",
+    "status": "fallback_placard",
+    "source_url": "",
+    "width": 720,
+    "height": 960,
+    "sha256": "3e6f0184d7f1e1670f49767c01907c350a7a99a29831fff7b7ddcbda70dbfe24",
+    "note": "Ağ kısıtı nedeniyle yerel parşömen tipografik levha; gerçek portre indirilemedi."
+  },
+  {
+    "code": "20",
+    "status": "fallback_placard",
+    "source_url": "",
+    "width": 720,
+    "height": 960,
+    "sha256": "0aba8b7ab09acf51705b6db30fb875f834506b67cc5ad183a51293356f6ff8e3",
+    "note": "Ağ kısıtı nedeniyle yerel parşömen tipografik levha; gerçek portre indirilemedi."
+  },
+  {
+    "code": "21",
+    "status": "fallback_placard",
+    "source_url": "",
+    "width": 720,
+    "height": 960,
+    "sha256": "d5b6832e8d0f4e78f942bbb98538c0432663b2841b9b32b363df818a4498ba46",
+    "note": "Ağ kısıtı nedeniyle yerel parşömen tipografik levha; gerçek portre indirilemedi."
+  },
+  {
+    "code": "22",
+    "status": "fallback_placard",
+    "source_url": "",
+    "width": 720,
+    "height": 960,
+    "sha256": "05b2da5fb9fd27d98a572a1f04be2591d2126a2536a5e2da79af6f54d68eba97",
+    "note": "Ağ kısıtı nedeniyle yerel parşömen tipografik levha; gerçek portre indirilemedi."
+  },
+  {
+    "code": "23",
+    "status": "fallback_placard",
+    "source_url": "",
+    "width": 720,
+    "height": 960,
+    "sha256": "5f0544da301d9b1b95c4e6c800415178a0ec9b56cf12c0e999cdc0eae0dce40e",
+    "note": "Ağ kısıtı nedeniyle yerel parşömen tipografik levha; gerçek portre indirilemedi."
+  },
+  {
+    "code": "24",
+    "status": "fallback_placard",
+    "source_url": "",
+    "width": 720,
+    "height": 960,
+    "sha256": "62bfa4a7a14bb80766cb8701cf379adccd9fd65f8dee8b608f7c114fffb153bc",
+    "note": "Ağ kısıtı nedeniyle yerel parşömen tipografik levha; gerçek portre indirilemedi."
+  },
+  {
+    "code": "25",
+    "status": "fallback_placard",
+    "source_url": "",
+    "width": 720,
+    "height": 960,
+    "sha256": "bb88e389c7e5c0143e48a2e4bacaf7dbacb81f38f3448405df5735a8e50755fe",
+    "note": "Ağ kısıtı nedeniyle yerel parşömen tipografik levha; gerçek portre indirilemedi."
+  },
+  {
+    "code": "26",
+    "status": "fallback_placard",
+    "source_url": "",
+    "width": 720,
+    "height": 960,
+    "sha256": "39d372abef1cf4b0bcbfb6979121eb5e7019f8d70c03ae300630546b60e392c4",
+    "note": "Ağ kısıtı nedeniyle yerel parşömen tipografik levha; gerçek portre indirilemedi."
+  },
+  {
+    "code": "27",
+    "status": "fallback_placard",
+    "source_url": "",
+    "width": 720,
+    "height": 960,
+    "sha256": "23cea958a7585d4236fe45705cb0c15571e8ea6808fd1bb61ba2a8879e03fe6f",
+    "note": "Ağ kısıtı nedeniyle yerel parşömen tipografik levha; gerçek portre indirilemedi."
+  },
+  {
+    "code": "28",
+    "status": "fallback_placard",
+    "source_url": "",
+    "width": 720,
+    "height": 960,
+    "sha256": "aff234209e81589a341f12176a7a0cfe229cc152bbb1a02b3d892bc6ae59d56a",
+    "note": "Ağ kısıtı nedeniyle yerel parşömen tipografik levha; gerçek portre indirilemedi."
+  },
+  {
+    "code": "29",
+    "status": "fallback_placard",
+    "source_url": "",
+    "width": 720,
+    "height": 960,
+    "sha256": "d524af85cf2f8982f5f25be18aa78cf0e0b9db203673117875e2e6d49ef914b2",
+    "note": "Ağ kısıtı nedeniyle yerel parşömen tipografik levha; gerçek portre indirilemedi."
+  },
+  {
+    "code": "30",
+    "status": "fallback_placard",
+    "source_url": "",
+    "width": 720,
+    "height": 960,
+    "sha256": "68504157d9099e2132135c3e812e7d6a83983d10d5fa0c2609044f83f5f9f1ce",
+    "note": "Ağ kısıtı nedeniyle yerel parşömen tipografik levha; gerçek portre indirilemedi."
+  },
+  {
+    "code": "31",
+    "status": "fallback_placard",
+    "source_url": "",
+    "width": 720,
+    "height": 960,
+    "sha256": "1c10090cc49c1001578d628504bb1af3b4d7a3b7c674943554a7b434ecadfde4",
+    "note": "Ağ kısıtı nedeniyle yerel parşömen tipografik levha; gerçek portre indirilemedi."
+  },
+  {
+    "code": "32",
+    "status": "fallback_placard",
+    "source_url": "",
+    "width": 720,
+    "height": 960,
+    "sha256": "322703997168cd7843af087aaeb9d42e36a7bae058cb5663bc02c1b47ac314e1",
+    "note": "Ağ kısıtı nedeniyle yerel parşömen tipografik levha; gerçek portre indirilemedi."
+  },
+  {
+    "code": "33",
+    "status": "fallback_placard",
+    "source_url": "",
+    "width": 720,
+    "height": 960,
+    "sha256": "a7af2b5b5a48c77b1cfbd6073b84b5cace39ee5fe1d6052106d5be536ba79bc7",
+    "note": "Ağ kısıtı nedeniyle yerel parşömen tipografik levha; gerçek portre indirilemedi."
+  },
+  {
+    "code": "34",
+    "status": "fallback_placard",
+    "source_url": "",
+    "width": 720,
+    "height": 960,
+    "sha256": "e86fa73b08cb5f992a39e1139b5ccb60f36244ff2ea8cfe7286a4c2798960ece",
+    "note": "Ağ kısıtı nedeniyle yerel parşömen tipografik levha; gerçek portre indirilemedi."
+  },
+  {
+    "code": "35",
+    "status": "fallback_placard",
+    "source_url": "",
+    "width": 720,
+    "height": 960,
+    "sha256": "aff761ee2af3d7c652bd9c95855d1f92ed15d25c531e6738f893ff5d255791d4",
+    "note": "Ağ kısıtı nedeniyle yerel parşömen tipografik levha; gerçek portre indirilemedi."
+  },
+  {
+    "code": "36",
+    "status": "fallback_placard",
+    "source_url": "",
+    "width": 720,
+    "height": 960,
+    "sha256": "f4f1a9dae2cf06d7a7c4533a247a312a7585390fbdfd72c29fc441e308631534",
+    "note": "Ağ kısıtı nedeniyle yerel parşömen tipografik levha; gerçek portre indirilemedi."
+  }
+]

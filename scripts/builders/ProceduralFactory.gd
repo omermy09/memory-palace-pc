@@ -5,6 +5,7 @@ extends RefCounted
 
 var _material_cache: Dictionary = {}
 var _texture_cache: Dictionary = {}
+var _material_library := MaterialLibrary.new()
 
 
 func _unique_node_name(parent: Node, requested: String) -> String:
@@ -43,6 +44,8 @@ func material(key: String, spec: Dictionary) -> StandardMaterial3D:
         mat.emission_enabled = true
         mat.emission = color_from_hex(str(spec.get("emission_hex", "#000000")))
         mat.emission_energy_multiplier = float(spec.get("emission_e", 1.0))
+    if _material_library.has_texture_set(key):
+        _material_library.apply_textures(mat, key, _material_library.scale_for_key(key))
     _material_cache[key] = mat
     return mat
 
@@ -60,6 +63,14 @@ func textured_material(
     if _texture_cache.has(cache_key):
         return _texture_cache[cache_key]
     var mat := material(key, spec)
+    var uv_scale := _material_library.scale_for_key(key)
+    if _material_library.apply_textures(mat, key, uv_scale):
+        _texture_cache[cache_key] = mat
+        return mat
+    mat.uv1_triplanar = true
+    mat.uv1_world_triplanar = true
+    mat.uv1_scale = Vector3.ONE * uv_scale
+    mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
     var image := Image.create(64, 64, false, Image.FORMAT_RGBA8)
     var base := color_from_hex(str(spec.get("hex", "#FFFFFF")))
     var secondary := color_from_hex(str(spec.get("secondary", spec.get("hex", "#FFFFFF"))))
@@ -85,7 +96,6 @@ func textured_material(
             mixed = mixed.lightened(maxf(value, 0.0)).darkened(maxf(-value, 0.0))
             image.set_pixel(x, y, mixed)
     mat.albedo_texture = ImageTexture.create_from_image(image)
-    mat.uv1_scale = Vector3(2.0, 2.0, 1.0)
     _texture_cache[cache_key] = mat
     return mat
 

@@ -152,7 +152,7 @@ func teleport_to(target_position: Vector3, yaw: float = 0.0) -> void:
     rotation.y = yaw
     camera.rotation.x = 0.0
     velocity = Vector3.ZERO
-    interaction_ray.force_ray_cast_update()
+    interaction_ray.force_raycast_update()
 
 
 func teleport_to_sultan(sultan_id: int) -> void:
@@ -165,11 +165,11 @@ func teleport_to_sultan(sultan_id: int) -> void:
             _game_manager.call("change_scene", "res://scenes/SultanCorridor.tscn")
         return
 
-    # Her Z adımında sol ve sağda birer sultan odası bulunur.
+    # SultanCorridorBuilder ile aynı oda merkezlerini kullanın.
     var bay_index := int((sultan_id - 1) / 2)
     var side := -1.0 if sultan_id % 2 == 1 else 1.0
-    var z := 7.0 + float(bay_index) * 5.2
-    var target := Vector3(side * 3.35, 0.08, z)
+    var z := 8.0 + float(bay_index) * 6.8
+    var target := Vector3(side * 4.05, 0.08, z)
     teleport_to(target, -side * PI / 2.0)
 
 

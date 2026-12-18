@@ -7,6 +7,7 @@ var factory: ProceduralFactory
 var art: ProceduralArt
 var _materials: Dictionary = {}
 var _model_cache: Dictionary = {}
+var _model_loader := ModelLoader.new()
 
 
 func setup(factory_ref: ProceduralFactory, art_parent: Node) -> void:
@@ -24,6 +25,7 @@ func setup(factory_ref: ProceduralFactory, art_parent: Node) -> void:
     _materials["blue"] = factory.plain_material("eser_lacivert", "#203B55", 0.58, 0.0)
     _materials["green"] = factory.plain_material("eser_yesil", "#294B38", 0.66, 0.0)
     _materials["ceramic"] = factory.plain_material("eser_cini", "#E8E4D8", 0.26, 0.0)
+    _model_loader.fallback_material = _mat("walnut")
 
 
 func _mat(key: String) -> Material:
@@ -47,6 +49,15 @@ func build_prop(
     root.scale = Vector3.ONE * scale_value
     root.set_meta("eser_anahtari", key)
     parent.add_child(root)
+    var model_path := "res://assets/models/props/%s.glb" % key
+    var loaded_model := _model_loader.load_model(
+        model_path, Vector3(0.72, 1.40, 0.52), 0.0, 0.0, true
+    )
+    if loaded_model != null:
+        _plinth(root, 0.72, 0.52)
+        loaded_model.position = Vector3(0, 0.22, 0)
+        root.add_child(loaded_model)
+        return root
     _plinth(root, 0.72, 0.52)
     match key:
         "kilic_kalkan_migfer":
@@ -84,31 +95,111 @@ func build_prop(
 
 func build_portrait(parent: Node3D, sultan: Dictionary, pos: Vector3, rot_y: float) -> Node3D:
     var root := Node3D.new()
-    root.name = "Portre_%s" % str(sultan.get("code", ""))
+    var code := str(sultan.get("code", "%02d" % int(sultan.get("id", 0))))
+    root.name = "Portre_%s" % code
     root.position = pos
     root.rotation.y = rot_y
     root.set_meta("sultan_id", int(sultan.get("id", 0)))
     parent.add_child(root)
-    var frame_mat := _mat("gold")
-    factory.box(root, "PortreÇerçevesi", Vector3(1.34, 1.78, 0.10), Vector3.ZERO, frame_mat, false)
+    var material := art.portrait_material(sultan)
+    var aspect := 0.75
+    var texture := material.albedo_texture
+    if texture != null and texture.get_height() > 0:
+        aspect = float(texture.get_width()) / float(texture.get_height())
+    var max_width := 1.65
+    var max_height := 2.25
+    var fit_width := max_width
+    var fit_height := fit_width / aspect
+    if fit_height > max_height:
+        fit_height = max_height
+        fit_width = fit_height * aspect
+    root.set_meta("portrait_aspect", aspect)
+    root.set_meta("frame_size", Vector2(fit_width, fit_height))
     factory.box(
         root,
-        "PortreİçÇerçevesi",
-        Vector3(1.18, 1.62, 0.06),
-        Vector3(0, 0, 0.065),
+        "PortreSırtlığı",
+        Vector3(fit_width + 0.20, fit_height + 0.20, 0.08),
+        Vector3.ZERO,
         _mat("walnut"),
         false
     )
-    var material := art.portrait_material(sultan)
-    factory.quad(root, "ProsedürelPortre", Vector2(1.08, 1.50), Vector3(0, 0, 0.105), material)
-    factory.label3d(
+    var frame_mat := _mat("gold")
+    factory.box(
         root,
-        "PortreUnvanı",
-        str(sultan.get("name", "")),
-        Vector3(0, -1.02, 0.12),
-        28,
-        Color(0.95, 0.82, 0.48)
+        "PortreÜstÇerçevesi",
+        Vector3(fit_width + 0.24, 0.12, 0.12),
+        Vector3(0, fit_height * 0.5 + 0.06, 0.07),
+        frame_mat,
+        false
     )
+    factory.box(
+        root,
+        "PortreAltÇerçevesi",
+        Vector3(fit_width + 0.24, 0.12, 0.12),
+        Vector3(0, -fit_height * 0.5 - 0.06, 0.07),
+        frame_mat,
+        false
+    )
+    factory.box(
+        root,
+        "PortreSolÇerçevesi",
+        Vector3(0.12, fit_height + 0.24, 0.12),
+        Vector3(-fit_width * 0.5 - 0.06, 0, 0.07),
+        frame_mat,
+        false
+    )
+    factory.box(
+        root,
+        "PortreSağÇerçevesi",
+        Vector3(0.12, fit_height + 0.24, 0.12),
+        Vector3(fit_width * 0.5 + 0.06, 0, 0.07),
+        frame_mat,
+        false
+    )
+    var image := factory.quad(
+        root, "PortreGörseli", Vector2(fit_width, fit_height), Vector3(0, 0, 0.14), material
+    )
+    image.set_meta("portrait_aspect", aspect)
+    var plaque_y := -fit_height * 0.5 - 0.39
+    factory.box(
+        root,
+        "PirinçİsimPlakası",
+        Vector3(1.40, 0.38, 0.08),
+        Vector3(0, plaque_y, 0.10),
+        frame_mat,
+        false
+    )
+    factory.box(
+        root,
+        "PlakaKoyuGiriş",
+        Vector3(1.28, 0.28, 0.025),
+        Vector3(0, plaque_y, 0.15),
+        _mat("walnut"),
+        false
+    )
+    var plaque_text := (
+        "%s - %s\n%s  •  %s"
+        % [
+            code,
+            str(sultan.get("name", "")),
+            str(sultan.get("reign", "")),
+            str(sultan.get("epithet", "")),
+        ]
+    )
+    var plaque := factory.label3d(
+        root, "PlakaYazısı", plaque_text, Vector3(0, plaque_y, 0.18), 18, Color(0.95, 0.82, 0.48)
+    )
+    plaque.pixel_size = 0.0015
+    var spot := SpotLight3D.new()
+    spot.name = "PortreMüzeSpotu"
+    spot.position = Vector3(0, fit_height * 0.5 + 0.35, 0.65)
+    spot.rotation_degrees = Vector3(-35, 0, 0)
+    spot.light_color = factory.kelvin_color(3300)
+    spot.light_energy = 1.20
+    spot.spot_range = 4.0
+    spot.spot_angle = 32.0
+    spot.shadow_enabled = false
+    root.add_child(spot)
     return root
 
 
@@ -127,54 +218,7 @@ func _plinth(root: Node3D, width: float, depth: float) -> void:
 
 
 func _build_sword_shield_helmet(root: Node3D, _sultan: Dictionary) -> void:
-    var shield := factory.cylinder(
-        root, "Kalkan", 0.40, 0.075, Vector3(-0.18, 0.93, 0.02), _mat("iron"), false, -1.0, 28
-    )
-    shield.rotation.x = PI * 0.5
-    factory.torus(
-        root,
-        "KalkandaPirinçKenar",
-        0.34,
-        0.40,
-        Vector3(-0.18, 0.93, 0.07),
-        _mat("gold"),
-        Vector3(PI * 0.5, 0, 0)
-    )
-    factory.box(
-        root,
-        "KılıçKını",
-        Vector3(0.075, 1.12, 0.035),
-        Vector3(0.43, 0.90, 0.02),
-        _mat("iron"),
-        false,
-        1,
-        -0.18
-    )
-    factory.box(
-        root,
-        "KılıçSapı",
-        Vector3(0.06, 0.28, 0.06),
-        Vector3(0.53, 1.55, 0.02),
-        _mat("walnut"),
-        false,
-        1,
-        -0.18
-    )
-    factory.box(
-        root,
-        "KılıçKoruyucusu",
-        Vector3(0.28, 0.055, 0.07),
-        Vector3(0.50, 1.40, 0.02),
-        _mat("gold"),
-        false,
-        1,
-        -0.18
-    )
-    var helmet := factory.sphere(root, "Migfer", 0.25, Vector3(-0.18, 1.48, 0.02), _mat("iron"))
-    helmet.scale = Vector3(1.0, 0.82, 1.0)
-    factory.cylinder(
-        root, "MigferTepesi", 0.035, 0.22, Vector3(-0.18, 1.78, 0.02), _mat("gold"), false, 0.01, 10
-    )
+    DetailedProps.sword_shield_helmet(factory, root, _mat("iron"), _mat("gold"), _mat("walnut"))
 
 
 func _build_flag(root: Node3D, sultan: Dictionary) -> void:
@@ -189,7 +233,7 @@ func _build_flag(root: Node3D, sultan: Dictionary) -> void:
         Vector3(0.23, 1.93, 0.02),
         art.tughra_material(sultan)
     )
-    cloth.set_meta("tuğra_prosedürel", true)
+    cloth.set_meta("tugra_prosedurel", true)
     var flag_rod := factory.cylinder(
         root, "SancakÜstÇubuğu", 0.018, 1.05, Vector3(0.23, 2.29, 0), _mat("gold"), false, -1.0, 8
     )
@@ -277,73 +321,13 @@ func _build_ferman(root: Node3D, sultan: Dictionary) -> void:
 
 
 func _build_cannon(root: Node3D) -> void:
-    factory.box(
-        root, "TopArabası", Vector3(1.10, 0.22, 0.55), Vector3(0, 0.46, 0), _mat("walnut"), true
-    )
-    var barrel := factory.cylinder(
-        root, "SahiTopu", 0.18, 1.40, Vector3(0, 0.78, 0), _mat("iron"), false, 0.13, 20
-    )
-    barrel.rotation.z = PI * 0.5
-    var muzzle := factory.torus(
-        root, "TopAğzı", 0.12, 0.19, Vector3(0.72, 0.78, 0), _mat("iron"), Vector3(0, 0, PI * 0.5)
-    )
-    muzzle.set_meta("prosedürel_top", true)
-    for x in [-0.40, 0.40]:
-        for z in [-0.34, 0.34]:
-            var wheel := factory.cylinder(
-                root,
-                "TopTekerleği",
-                0.25,
-                0.09,
-                Vector3(x, 0.40, z),
-                _mat("walnut"),
-                false,
-                -1.0,
-                20
-            )
-            wheel.rotation.x = PI * 0.5
-            factory.torus(
-                root,
-                "TekerlekDemiri",
-                0.20,
-                0.25,
-                Vector3(x, 0.40, z + 0.05),
-                _mat("iron"),
-                Vector3(PI * 0.5, 0, 0)
-            )
-    factory.sphere(root, "TopGülle", 0.11, Vector3(-0.35, 0.31, 0.30), _mat("iron"))
+    DetailedProps.cannon(factory, root, _mat("iron"), _mat("walnut"), _mat("gold"))
 
 
 func _build_kulliye(root: Node3D) -> void:
-    factory.box(
-        root, "KülliyeTabanı", Vector3(1.25, 0.16, 0.90), Vector3(0, 0.29, 0), _mat("ceramic"), true
+    DetailedProps.kulliye(
+        factory, root, _mat("ceramic"), _mat("green"), _mat("gold"), _mat("walnut")
     )
-    factory.box(
-        root, "KülliyeYapısı", Vector3(0.88, 0.62, 0.62), Vector3(0, 0.68, 0), _mat("ceramic"), true
-    )
-    var dome := factory.sphere(root, "KülliyeKubbe", 0.43, Vector3(0, 1.08, 0), _mat("green"))
-    dome.scale = Vector3(1.0, 0.58, 1.0)
-    factory.cylinder(
-        root, "KubbeAlemi", 0.025, 0.20, Vector3(0, 1.38, 0), _mat("gold"), false, 0.005, 8
-    )
-    for x in [-0.53, 0.53]:
-        for z in [-0.34, 0.34]:
-            factory.cylinder(
-                root, "Minar", 0.055, 1.20, Vector3(x, 0.88, z), _mat("ceramic"), false, 0.035, 12
-            )
-            factory.sphere(root, "MinarKubbe", 0.075, Vector3(x, 1.52, z), _mat("green"))
-    for index in range(3):
-        factory.arch_frame(
-            root,
-            "KülliyeKemerleri",
-            Vector3((index - 1) * 0.26, 0.50, 0.33),
-            0.20,
-            0.36,
-            0.05,
-            _mat("gold"),
-            "xy",
-            false
-        )
 
 
 func _build_divit(root: Node3D) -> void:

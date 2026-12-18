@@ -6,6 +6,7 @@ extends Node
 var _pattern_cache: Dictionary = {}
 var _canvas_cache: Dictionary = {}
 var _rng := RandomNumberGenerator.new()
+var _material_library := MaterialLibrary.new()
 
 
 func _ready() -> void:
@@ -62,15 +63,28 @@ func pattern_material(
 
 func portrait_material(sultan: Dictionary) -> StandardMaterial3D:
     var id := str(sultan.get("id", 0))
-    var optional_path := "res://assets/portraits/%s.png" % id
-    if ResourceLoader.exists(optional_path):
-        var texture := load(optional_path) as Texture2D
+    var code := str(sultan.get("code", "%02d" % int(sultan.get("id", 0))))
+    var paths := [
+        "res://assets/portraits/%s.jpg" % code,
+        "res://assets/portraits/%s.png" % code,
+        "res://assets/portraits/%s.jpg" % id,
+        "res://assets/portraits/%s.png" % id,
+    ]
+    for path in paths:
+        var resource_path := str(path)
+        if not ResourceLoader.exists(resource_path) and not FileAccess.file_exists(resource_path):
+            continue
+        var texture := _material_library.load_texture(resource_path)
         if texture != null:
             var loaded := StandardMaterial3D.new()
+            loaded.resource_name = "portrait_%s" % code
             loaded.albedo_texture = texture
-            loaded.roughness = 0.82
+            loaded.albedo_color = Color.WHITE
+            loaded.roughness = 0.48
+            loaded.metallic = 0.0
+            loaded.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
             return loaded
-    var key := "portrait_%s" % id
+    var key := "portrait_%s" % code
     if _canvas_cache.has(key):
         return _canvas_cache[key]
     var title := str(sultan.get("name", "Padişah"))
@@ -97,15 +111,15 @@ func tughra_material(sultan: Dictionary) -> StandardMaterial3D:
 
 
 func _canvas_material(
-    key: String, title: String, subtitle: String, kind: String, sultan: Dictionary
+    key: String, title: String, subtitle: String, kind: String, _sultan: Dictionary
 ) -> StandardMaterial3D:
     var initial := pattern_material(
-        "canvas_%s" % kind, "#241A18" if kind == "portrait" else "#F0E4C9", "#B58D43"
+        "canvas_%s" % kind, "#E0C99E" if kind == "portrait" else "#F0E4C9", "#B58D43"
     )
     var mat := StandardMaterial3D.new()
     mat.resource_name = key
     mat.albedo_texture = initial.albedo_texture
-    mat.roughness = 0.80
+    mat.roughness = 0.48 if kind == "portrait" else 0.80
     var viewport := SubViewport.new()
     viewport.name = "ProsedürelTuval_%s" % key
     viewport.size = Vector2i(256, 320) if kind == "portrait" else Vector2i(384, 192)
@@ -113,34 +127,32 @@ func _canvas_material(
     viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
     add_child(viewport)
     var background := ColorRect.new()
-    background.color = Color(0.12, 0.085, 0.065) if kind == "portrait" else Color(0.91, 0.84, 0.68)
+    background.color = Color(0.88, 0.78, 0.58) if kind == "portrait" else Color(0.91, 0.84, 0.68)
     background.position = Vector2.ZERO
     background.size = Vector2(float(viewport.size.x), float(viewport.size.y))
     viewport.add_child(background)
     _add_canvas_border(viewport, kind)
-    if kind == "portrait":
-        _add_portrait_silhouette(viewport, sultan)
-    else:
+    if kind != "portrait":
         _add_tughra_ornament(viewport)
     var title_label := Label.new()
     title_label.text = title
-    title_label.position = Vector2(18, 218) if kind == "portrait" else Vector2(20, 112)
+    title_label.position = Vector2(18, 104) if kind == "portrait" else Vector2(20, 112)
     title_label.size = Vector2(viewport.size.x - 36, 48)
     title_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     title_label.add_theme_font_size_override("font_size", 25 if kind == "portrait" else 30)
     title_label.add_theme_color_override(
-        "font_color", Color(0.95, 0.82, 0.48) if kind == "portrait" else Color(0.20, 0.12, 0.07)
+        "font_color", Color(0.24, 0.14, 0.07) if kind == "portrait" else Color(0.20, 0.12, 0.07)
     )
     viewport.add_child(title_label)
     var subtitle_label := Label.new()
     subtitle_label.text = subtitle
-    subtitle_label.position = Vector2(14, 266) if kind == "portrait" else Vector2(18, 148)
+    subtitle_label.position = Vector2(14, 166) if kind == "portrait" else Vector2(18, 148)
     subtitle_label.size = Vector2(viewport.size.x - 28, 42)
     subtitle_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     subtitle_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     subtitle_label.add_theme_font_size_override("font_size", 13 if kind == "portrait" else 16)
     subtitle_label.add_theme_color_override(
-        "font_color", Color(0.85, 0.78, 0.65) if kind == "portrait" else Color(0.28, 0.18, 0.10)
+        "font_color", Color(0.30, 0.20, 0.10) if kind == "portrait" else Color(0.28, 0.18, 0.10)
     )
     viewport.add_child(subtitle_label)
     _capture_canvas.call_deferred(viewport, mat)
@@ -160,38 +172,6 @@ func _add_canvas_border(viewport: SubViewport, kind: String) -> void:
         border.position = rect.position
         border.size = rect.size
         viewport.add_child(border)
-
-
-func _add_portrait_silhouette(viewport: SubViewport, sultan: Dictionary) -> void:
-    var image := Image.create(128, 160, false, Image.FORMAT_RGBA8)
-    image.fill(Color(0, 0, 0, 0))
-    var skin := Color(0.64, 0.43, 0.28)
-    var robe := Color(0.16, 0.20, 0.25)
-    var gold := Color(0.72, 0.53, 0.23)
-    for y in range(160):
-        for x in range(128):
-            var dx := float(x - 64) / 64.0
-            var dy := float(y - 48) / 48.0
-            if dx * dx + dy * dy < 1.0:
-                image.set_pixel(x, y, skin)
-            if y > 88 and absf(float(x - 64)) < 48.0 - (y - 88) * 0.12:
-                image.set_pixel(x, y, robe)
-            if y < 30 and absf(float(x - 64)) < 35.0:
-                image.set_pixel(x, y, gold)
-    var texture := ImageTexture.create_from_image(image)
-    var portrait := TextureRect.new()
-    portrait.texture = texture
-    portrait.position = Vector2(64, 24)
-    portrait.size = Vector2(128, 160)
-    portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-    portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-    viewport.add_child(portrait)
-    var initials := Label.new()
-    initials.text = str(sultan.get("code", ""))
-    initials.position = Vector2(18, 20)
-    initials.add_theme_font_size_override("font_size", 22)
-    initials.add_theme_color_override("font_color", Color(0.85, 0.67, 0.32))
-    viewport.add_child(initials)
 
 
 func _add_tughra_ornament(viewport: SubViewport) -> void:

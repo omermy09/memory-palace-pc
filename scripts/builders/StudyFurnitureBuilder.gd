@@ -5,6 +5,7 @@ var factory: ProceduralFactory
 var mats: Dictionary = {}
 var book_materials: Array = []
 var rng := RandomNumberGenerator.new()
+var model_loader := ModelLoader.new()
 
 
 func setup(
@@ -24,6 +25,7 @@ func setup(
         var key := "book_%02d" % index
         _ensure_material(key, str(palette[index]), 0.72, 0.0)
         book_materials.append(mats[key])
+    model_loader.fallback_material = _mat("walnut_dark")
 
 
 func _ensure_material(key: String, hex: String, rough: float, metal: float) -> void:
@@ -55,6 +57,20 @@ func build(parent: Node3D, furniture: Dictionary) -> void:
 
 func build_item(parent: Node3D, spec: Dictionary) -> void:
     var id := str(spec.get("id", ""))
+    var model_name := str(spec.get("model", id))
+    var model_path := "res://assets/models/study/%s.glb" % model_name
+    var target_size := _vec(spec.get("size", [1.0, 1.0, 1.0]))
+    var loaded_model := model_loader.load_model(
+        model_path,
+        target_size,
+        float(spec.get("target_height", 0.0)),
+        float(spec.get("front_yaw_deg", 0.0)),
+        true
+    )
+    if loaded_model != null:
+        var model_root := _root(parent, spec)
+        model_root.add_child(loaded_model)
+        return
     match id:
         "executive_desk":
             _build_desk(parent, spec)
@@ -285,7 +301,7 @@ func _build_seating(parent: Node3D, spec: Dictionary) -> Node3D:
             _mat("brass_antique")
         )
     var pillow: Dictionary = spec.get("pillow", {})
-    root.set_meta("yastık_uçları", str(pillow.get("ends", "")))
+    root.set_meta("yastik_uclari", str(pillow.get("ends", "")))
     var pillow_count := int(pillow.get("count", 0))
     for index in range(pillow_count):
         var x := 0.0 if pillow_count == 1 else (index - 0.5) * size.x * 0.55
@@ -539,42 +555,8 @@ func build_prop(parent: Node3D, item_name: String, pos: Vector3, spec: Dictionar
 
 func _build_lamp(root: Node3D, spec: Dictionary, tall: bool) -> void:
     var height := float(spec.get("h", 0.78 if tall else 0.66))
-    factory.cylinder(
-        root,
-        "LambaTabani",
-        0.12 if tall else 0.10,
-        0.045,
-        Vector3(0, 0.022, 0),
-        _mat("brass_antique"),
-        false,
-        -1.0,
-        20
-    )
-    factory.cylinder(
-        root,
-        "LambaGövde",
-        0.055 if tall else 0.04,
-        height * 0.62,
-        Vector3(0, height * 0.34, 0),
-        _mat("brass_antique"),
-        false,
-        0.035,
-        16
-    )
-    if tall:
-        factory.sphere(
-            root, "VazoinGövde", 0.13, Vector3(0, height * 0.48, 0), _mat("brass_antique")
-        )
-    factory.cylinder(
-        root,
-        "LambaŞapkası",
-        0.20,
-        0.24,
-        Vector3(0, height * 0.82, 0),
-        _mat("shade_cream"),
-        false,
-        0.11,
-        24
+    DetailedProps.lamp(
+        factory, root, height, tall, _mat("brass_antique"), _mat("shade_cream"), _mat("fire")
     )
     factory.omni_light(
         root,
@@ -589,70 +571,29 @@ func _build_lamp(root: Node3D, spec: Dictionary, tall: bool) -> void:
 
 
 func _build_books(root: Node3D, count: int, width: float, depth: float) -> void:
-    for index in range(count):
-        var mat: Material = (
-            book_materials[index % book_materials.size()]
-            if not book_materials.is_empty()
-            else _mat("walnut_dark")
-        )
-        var y := 0.025 + index * 0.052
-        factory.box(
-            root,
-            "KitapKapağı",
-            Vector3(width, 0.045, depth),
-            Vector3(0, y, 0),
-            mat,
-            false,
-            1,
-            (index % 3 - 1) * 0.035
-        )
-        factory.box(
-            root,
-            "KitapYaprakları",
-            Vector3(width * 0.90, 0.026, depth * 0.92),
-            Vector3(0.008, y, 0.006),
-            _mat("paper"),
-            false
-        )
+    DetailedProps.book_stack(
+        factory,
+        root,
+        count,
+        width,
+        depth,
+        book_materials,
+        _mat("paper"),
+        _mat("gold") if mats.has("gold") else _mat("brass_antique"),
+        _mat("walnut_dark")
+    )
 
 
 func _build_open_book(root: Node3D, copies: int) -> Node3D:
-    var book_root := Node3D.new()
-    book_root.name = "AçıkKitapGrubu"
-    root.add_child(book_root)
-    for copy in range(copies):
-        var copy_root := Node3D.new()
-        copy_root.name = "Kitap_%d" % copy
-        copy_root.position = Vector3(copy * 0.42, copy * 0.025, 0)
-        book_root.add_child(copy_root)
-        factory.box(
-            copy_root,
-            "AçıkKitapKapağı",
-            Vector3(0.48, 0.025, 0.34),
-            Vector3.ZERO,
-            _mat("leather_espresso"),
-            false
-        )
-        for side in [-1.0, 1.0]:
-            var page := factory.box(
-                copy_root,
-                "AçıkKitapYaprağı",
-                Vector3(0.22, 0.018, 0.31),
-                Vector3(side * 0.115, 0.025, 0),
-                _mat("paper"),
-                false
-            )
-            page.rotation.z = -side * 0.10
-            for line in range(3):
-                factory.box(
-                    copy_root,
-                    "YazıÇizgisi",
-                    Vector3(0.14, 0.003, 0.008),
-                    Vector3(side * 0.115, 0.037, -0.07 + line * 0.055),
-                    _mat("ink"),
-                    false
-                )
-    return book_root
+    return DetailedProps.open_book(
+        factory,
+        root,
+        copies,
+        _mat("leather_espresso"),
+        _mat("paper"),
+        _mat("ink"),
+        _mat("brass_antique")
+    )
 
 
 func _build_bowl(root: Node3D, radius: float) -> void:

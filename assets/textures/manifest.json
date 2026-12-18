@@ -1,0 +1,322 @@
+[
+  {
+    "key": "walnut_dark",
+    "mode": "project_generated_pbr",
+    "license": "CC0-1.0",
+    "source": "tools/generate_visual_assets.py",
+    "size": [
+      1024,
+      1024
+    ],
+    "albedo": "assets/textures/walnut_dark/albedo.jpg",
+    "normal_gl": "assets/textures/walnut_dark/normal_gl.png",
+    "roughness": "assets/textures/walnut_dark/roughness.jpg",
+    "uv1_scale": 0.65,
+    "roughness_value": 0.34,
+    "metallic": 0.0
+  },
+  {
+    "key": "walnut_tabletop",
+    "mode": "project_generated_pbr",
+    "license": "CC0-1.0",
+    "source": "tools/generate_visual_assets.py",
+    "size": [
+      1024,
+      1024
+    ],
+    "albedo": "assets/textures/walnut_tabletop/albedo.jpg",
+    "normal_gl": "assets/textures/walnut_tabletop/normal_gl.png",
+    "roughness": "assets/textures/walnut_tabletop/roughness.jpg",
+    "uv1_scale": 0.65,
+    "roughness_value": 0.3,
+    "metallic": 0.0
+  },
+  {
+    "key": "leather_cognac",
+    "mode": "project_generated_pbr",
+    "license": "CC0-1.0",
+    "source": "tools/generate_visual_assets.py",
+    "size": [
+      1024,
+      1024
+    ],
+    "albedo": "assets/textures/leather_cognac/albedo.jpg",
+    "normal_gl": "assets/textures/leather_cognac/normal_gl.png",
+    "roughness": "assets/textures/leather_cognac/roughness.jpg",
+    "uv1_scale": 1.5,
+    "roughness_value": 0.72,
+    "metallic": 0.0
+  },
+  {
+    "key": "leather_espresso",
+    "mode": "project_generated_pbr",
+    "license": "CC0-1.0",
+    "source": "tools/generate_visual_assets.py",
+    "size": [
+      1024,
+      1024
+    ],
+    "albedo": "assets/textures/leather_espresso/albedo.jpg",
+    "normal_gl": "assets/textures/leather_espresso/normal_gl.png",
+    "roughness": "assets/textures/leather_espresso/roughness.jpg",
+    "uv1_scale": 1.5,
+    "roughness_value": 0.76,
+    "metallic": 0.0
+  },
+  {
+    "key": "brass_antique",
+    "mode": "project_generated_pbr",
+    "license": "CC0-1.0",
+    "source": "tools/generate_visual_assets.py",
+    "size": [
+      1024,
+      1024
+    ],
+    "albedo": "assets/textures/brass_antique/albedo.jpg",
+    "normal_gl": "assets/textures/brass_antique/normal_gl.png",
+    "roughness": "assets/textures/brass_antique/roughness.jpg",
+    "uv1_scale": 0.65,
+    "roughness_value": 0.31,
+    "metallic": 0.9
+  },
+  {
+    "key": "iron_blackened",
+    "mode": "project_generated_pbr",
+    "license": "CC0-1.0",
+    "source": "tools/generate_visual_assets.py",
+    "size": [
+      1024,
+      1024
+    ],
+    "albedo": "assets/textures/iron_blackened/albedo.jpg",
+    "normal_gl": "assets/textures/iron_blackened/normal_gl.png",
+    "roughness": "assets/textures/iron_blackened/roughness.jpg",
+    "uv1_scale": 0.65,
+    "roughness_value": 0.43,
+    "metallic": 0.82
+  },
+  {
+    "key": "slate_stone",
+    "mode": "project_generated_pbr",
+    "license": "CC0-1.0",
+    "source": "tools/generate_visual_assets.py",
+    "size": [
+      1024,
+      1024
+    ],
+    "albedo": "assets/textures/slate_stone/albedo.jpg",
+    "normal_gl": "assets/textures/slate_stone/normal_gl.png",
+    "roughness": "assets/textures/slate_stone/roughness.jpg",
+    "uv1_scale": 0.45,
+    "roughness_value": 0.9,
+    "metallic": 0.0
+  },
+  {
+    "key": "rug_persian",
+    "mode": "project_generated_pbr",
+    "license": "CC0-1.0",
+    "source": "tools/generate_visual_assets.py",
+    "size": [
+      1024,
+      1024
+    ],
+    "albedo": "assets/textures/rug_persian/albedo.jpg",
+    "normal_gl": "assets/textures/rug_persian/normal_gl.png",
+    "roughness": "assets/textures/rug_persian/roughness.jpg",
+    "uv1_scale": 1.5,
+    "roughness_value": 0.93,
+    "metallic": 0.0
+  },
+  {
+    "key": "curtain_taupe",
+    "mode": "project_generated_pbr",
+    "license": "CC0-1.0",
+    "source": "tools/generate_visual_assets.py",
+    "size": [
+      1024,
+      1024
+    ],
+    "albedo": "assets/textures/curtain_taupe/albedo.jpg",
+    "normal_gl": "assets/textures/curtain_taupe/normal_gl.png",
+    "roughness": "assets/textures/curtain_taupe/roughness.jpg",
+    "uv1_scale": 1.5,
+    "roughness_value": 0.91,
+    "metallic": 0.0
+  },
+  {
+    "key": "pillow_damask",
+    "mode": "project_generated_pbr",
+    "license": "CC0-1.0",
+    "source": "tools/generate_visual_assets.py",
+    "size": [
+      1024,
+      1024
+    ],
+    "albedo": "assets/textures/pillow_damask/albedo.jpg",
+    "normal_gl": "assets/textures/pillow_damask/normal_gl.png",
+    "roughness": "assets/textures/pillow_damask/roughness.jpg",
+    "uv1_scale": 1.5,
+    "roughness_value": 0.88,
+    "metallic": 0.0
+  },
+  {
+    "key": "gilt_frame",
+    "mode": "project_generated_pbr",
+    "license": "CC0-1.0",
+    "source": "tools/generate_visual_assets.py",
+    "size": [
+      1024,
+      1024
+    ],
+    "albedo": "assets/textures/gilt_frame/albedo.jpg",
+    "normal_gl": "assets/textures/gilt_frame/normal_gl.png",
+    "roughness": "assets/textures/gilt_frame/roughness.jpg",
+    "uv1_scale": 0.65,
+    "roughness_value": 0.29,
+    "metallic": 0.92
+  },
+  {
+    "key": "book_paper_edges",
+    "mode": "project_generated_pbr",
+    "license": "CC0-1.0",
+    "source": "tools/generate_visual_assets.py",
+    "size": [
+      1024,
+      1024
+    ],
+    "albedo": "assets/textures/book_paper_edges/albedo.jpg",
+    "normal_gl": "assets/textures/book_paper_edges/normal_gl.png",
+    "roughness": "assets/textures/book_paper_edges/roughness.jpg",
+    "uv1_scale": 1.5,
+    "roughness_value": 0.91,
+    "metallic": 0.0
+  },
+  {
+    "key": "book_leather_atlas",
+    "mode": "project_generated_pbr",
+    "license": "CC0-1.0",
+    "source": "tools/generate_visual_assets.py",
+    "size": [
+      1024,
+      1024
+    ],
+    "albedo": "assets/textures/book_leather_atlas/albedo.jpg",
+    "normal_gl": "assets/textures/book_leather_atlas/normal_gl.png",
+    "roughness": "assets/textures/book_leather_atlas/roughness.jpg",
+    "uv1_scale": 1.5,
+    "roughness_value": 0.69,
+    "metallic": 0.0
+  },
+  {
+    "key": "sandstone_kurulus",
+    "mode": "project_generated_pbr",
+    "license": "CC0-1.0",
+    "source": "tools/generate_visual_assets.py",
+    "size": [
+      1024,
+      1024
+    ],
+    "albedo": "assets/textures/sandstone_kurulus/albedo.jpg",
+    "normal_gl": "assets/textures/sandstone_kurulus/normal_gl.png",
+    "roughness": "assets/textures/sandstone_kurulus/roughness.jpg",
+    "uv1_scale": 0.45,
+    "roughness_value": 0.91,
+    "metallic": 0.0
+  },
+  {
+    "key": "iznik_tile",
+    "mode": "project_generated_pbr",
+    "license": "CC0-1.0",
+    "source": "tools/generate_visual_assets.py",
+    "size": [
+      1024,
+      1024
+    ],
+    "albedo": "assets/textures/iznik_tile/albedo.jpg",
+    "normal_gl": "assets/textures/iznik_tile/normal_gl.png",
+    "roughness": "assets/textures/iznik_tile/roughness.jpg",
+    "uv1_scale": 1.0,
+    "roughness_value": 0.36,
+    "metallic": 0.0
+  },
+  {
+    "key": "marble_dark_bronze",
+    "mode": "project_generated_pbr",
+    "license": "CC0-1.0",
+    "source": "tools/generate_visual_assets.py",
+    "size": [
+      1024,
+      1024
+    ],
+    "albedo": "assets/textures/marble_dark_bronze/albedo.jpg",
+    "normal_gl": "assets/textures/marble_dark_bronze/normal_gl.png",
+    "roughness": "assets/textures/marble_dark_bronze/roughness.jpg",
+    "uv1_scale": 0.45,
+    "roughness_value": 0.42,
+    "metallic": 0.12
+  },
+  {
+    "key": "marble_cream_baroque",
+    "mode": "project_generated_pbr",
+    "license": "CC0-1.0",
+    "source": "tools/generate_visual_assets.py",
+    "size": [
+      1024,
+      1024
+    ],
+    "albedo": "assets/textures/marble_cream_baroque/albedo.jpg",
+    "normal_gl": "assets/textures/marble_cream_baroque/normal_gl.png",
+    "roughness": "assets/textures/marble_cream_baroque/roughness.jpg",
+    "uv1_scale": 0.45,
+    "roughness_value": 0.46,
+    "metallic": 0.0
+  },
+  {
+    "key": "emerald_plaster_late",
+    "mode": "project_generated_pbr",
+    "license": "CC0-1.0",
+    "source": "tools/generate_visual_assets.py",
+    "size": [
+      1024,
+      1024
+    ],
+    "albedo": "assets/textures/emerald_plaster_late/albedo.jpg",
+    "normal_gl": "assets/textures/emerald_plaster_late/normal_gl.png",
+    "roughness": "assets/textures/emerald_plaster_late/roughness.jpg",
+    "uv1_scale": 0.45,
+    "roughness_value": 0.9,
+    "metallic": 0.0
+  },
+  {
+    "key": "corridor_carpet_runner",
+    "mode": "project_generated_pbr",
+    "license": "CC0-1.0",
+    "source": "tools/generate_visual_assets.py",
+    "size": [
+      1024,
+      1024
+    ],
+    "albedo": "assets/textures/corridor_carpet_runner/albedo.jpg",
+    "normal_gl": "assets/textures/corridor_carpet_runner/normal_gl.png",
+    "roughness": "assets/textures/corridor_carpet_runner/roughness.jpg",
+    "uv1_scale": 1.5,
+    "roughness_value": 0.94,
+    "metallic": 0.0
+  },
+  {
+    "key": "wood_floor_parquet",
+    "mode": "project_generated_pbr",
+    "license": "CC0-1.0",
+    "source": "tools/generate_visual_assets.py",
+    "size": [
+      1024,
+      1024
+    ],
+    "albedo": "assets/textures/wood_floor_parquet/albedo.jpg",
+    "normal_gl": "assets/textures/wood_floor_parquet/normal_gl.png",
+    "roughness": "assets/textures/wood_floor_parquet/roughness.jpg",
+    "uv1_scale": 0.65,
+    "roughness_value": 0.55,
+    "metallic": 0.0
+  }
+]

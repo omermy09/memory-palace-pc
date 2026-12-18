@@ -158,7 +158,7 @@ func get_setting(key: String, fallback: Variant = null) -> Variant:
 func reset_settings() -> void:
     settings = DEFAULT_SETTINGS.duplicate(true)
     if has_meta("fov_customized"):
-        erase_meta("fov_customized")
+        remove_meta("fov_customized")
     save_settings()
     _apply_window_settings()
 
@@ -221,7 +221,7 @@ func _apply_pending_sultan_travel() -> void:
     if current_scene_path != CORRIDOR_SCENE or not has_meta("pending_sultan_id"):
         return
     var sultan_id := int(get_meta("pending_sultan_id"))
-    erase_meta("pending_sultan_id")
+    remove_meta("pending_sultan_id")
     for player in get_tree().get_nodes_in_group("player"):
         if player.has_method("teleport_to_sultan"):
             player.call("teleport_to_sultan", sultan_id)

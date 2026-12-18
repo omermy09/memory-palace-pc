@@ -207,7 +207,7 @@ func _build_corridor_shell() -> void:
     for bay_index in range(ROOM_COUNT):
         var z := room_z(bay_index)
         for side in [-1.0, 1.0]:
-            var sultan_index := bay_index * 2 + (0 if side < 0.0 else 1)
+            var sultan_index: int = int(bay_index) * 2 + (0 if float(side) < 0.0 else 1)
             _build_corridor_wall_side(side, z, sultan_index)
     _build_corridor_partitions(neutral_wall)
 

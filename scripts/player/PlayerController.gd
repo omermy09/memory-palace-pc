@@ -67,6 +67,12 @@ func _is_ui_open() -> bool:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+    var mouse_click := event as InputEventMouseButton
+    var interact_clicked := (
+        mouse_click != null
+        and mouse_click.button_index == MOUSE_BUTTON_LEFT
+        and mouse_click.pressed
+    )
     if event is InputEventMouseMotion and not _is_ui_open():
         if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
             var motion := event as InputEventMouseMotion
@@ -74,7 +80,7 @@ func _unhandled_input(event: InputEvent) -> void:
             camera.rotate_x(-motion.relative.y * mouse_sensitivity * look_sensitivity)
             camera.rotation.x = clampf(camera.rotation.x, -1.45, 1.45)
             get_viewport().set_input_as_handled()
-    elif event.is_action_pressed("interact") and not _is_ui_open():
+    elif (event.is_action_pressed("interact") or interact_clicked) and not _is_ui_open():
         _try_interact()
         get_viewport().set_input_as_handled()
 
@@ -128,6 +134,7 @@ func _update_footsteps(delta: float, movement_strength: float) -> void:
 
 
 func _try_interact() -> void:
+    interaction_ray.force_raycast_update()
     var looking := _get_looking_interactable()
     if looking == null:
         return
@@ -165,11 +172,11 @@ func teleport_to_sultan(sultan_id: int) -> void:
             _game_manager.call("change_scene", "res://scenes/SultanCorridor.tscn")
         return
 
-    # SultanCorridorBuilder ile aynı oda merkezlerini kullanın.
+    # Oda merkezinde dur; portre etkileşim alanı 3.5 m raycast menzilinde kalsın.
     var bay_index := int((sultan_id - 1) / 2)
     var side := -1.0 if sultan_id % 2 == 1 else 1.0
     var z := 8.0 + float(bay_index) * 6.8
-    var target := Vector3(side * 4.05, 0.08, z)
+    var target := Vector3(side * 6.2, 0.08, z)
     teleport_to(target, -side * PI / 2.0)
 
 
